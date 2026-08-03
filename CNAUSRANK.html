@@ -2,8 +2,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>中澳两军军衔对照表 - Yunjie Liu</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dos-style@1.0.0/css/dos.min.css">
+
     <style>
-        /* 1. 引入 1:1 还原 Win95 MS Sans Serif 的 Web 像素字体 */
         @import url('https://unpkg.com/win95.css/dist/win95.css'); 
         
         @font-face {
@@ -14,28 +16,32 @@
             font-display: swap;
         }
 
+@font-face {
+            font-family: 'IBM-VGA-8x16';
+            src: url('./CNAUSRank/dos-mcga-8x16.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
-            /* ========== Win95 / 扫雷 黄金 3D 复古调色盘 ========== */
-            --win95-bg: #c0c0c0;            /* 经典 Win95 灰 */
-            --win95-light: #ffffff;         /* 3D 高光边（左/上） */
-            --win95-shadow-dark: #000000;   /* 3D 极深阴影（右下） */
-            --win95-shadow-med: #808080;    /* 3D 浅灰色过渡阴影 */
+            --win95-bg: #c0c0c0;
+            --win95-light: #ffffff;
+            --win95-shadow-dark: #000000;
+            --win95-shadow-med: #808080;
             
-            /* 扫雷灰卡片内部背景 */
-            --card-inner-bg: #c0c0c0;       /* 统一为经典扫雷灰 */
-            --card-inner-border: #808080;   
+            --card-inner-bg: #c0c0c0;
+            --card-inner-border: #808080;
 
-            /* 高对比度复古文本（适配扫雷灰底色） */
-            --text-main: #000000;          /* 卡片主文字：高对比纯黑 */
-            --text-yellow: #854d0e;        /* 扫雷灰底上的深金黄/棕黄 */
-            --text-green: #006600;         /* 扫雷灰底上的深绿 */
-            --text-cyan: #0284c7;          /* 战术深蓝 */
-            --text-dark: #000000;          /* 标准黑字 */
+            --text-main: #000000;
+            --text-yellow: #854d0e;
+            --text-green: #006600;
+            --text-cyan: #0284c7;
+            --text-dark: #000000;
 
-            /* 强调与标题栏配色 */
-            --win95-blue: #000080;         /* Win95 经典激活标题栏纯正海军蓝 */
-            --win95-blue-light: #1084d0;   /* 标题栏辅助蓝 */
-            --accent-gold: #b45309;        /* 军用金棕 */
+            --win95-blue: #000080;
+            --win95-blue-light: #1084d0;
+            --accent-gold: #b45309;
         }
 
         * {
@@ -46,9 +52,8 @@
             font-size: 14px;
         }
 
-        /* 2. 全局调用硬核 Win95 像素点阵字体并禁用锯齿平滑 */
         body {
-            font-family: "Pixel-MSSansSerif", "MS Sans Serif", "Microsoft Sans Serif", "SimSun", "宋体", sans-serif;
+            font-family: "Pixel-MSSansSerif", "MS Sans Serif", "Microsoft Sans Serif", sans-serif;
             -webkit-font-smoothing: none;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: pixelated;
@@ -61,10 +66,9 @@
             line-height: 1.4;
             width: 100%;
             overflow-x: hidden;
-            font-size: 11px; /* 原版地道 11px 像素字号 */
+            font-size: 11px;
         }
 
-        /* Win95 标准 3D 复古滚动条 */
         ::-webkit-scrollbar {
             width: 16px;
             height: 16px;
@@ -97,7 +101,6 @@
             align-items: center;
         }
 
-        /* ===================== 90年代加厚重型 4:3 CRT 外壳与外设 ===================== */
         .ascii-monitor-wrap {
             display: flex;
             flex-direction: column;
@@ -107,7 +110,6 @@
             width: 100%;
         }
 
-        /* 外壳：超厚直角 3D 塑料外框 */
         .ascii-monitor-bezel {
             width: 100%;
             max-width: 960px;
@@ -128,7 +130,6 @@
             flex-direction: column;
         }
 
-        /* 屏幕内框：内凹沉降黑框 */
         .ascii-monitor-screen {
             flex: 1;
             background: #000000;
@@ -138,26 +139,54 @@
             border-left: 5px solid var(--win95-shadow-dark);
             border-right: 5px solid var(--win95-light);
             border-bottom: 5px solid var(--win95-light);
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.95);
             position: relative;
             overflow: auto;
-            display: flex;
-            justify-content: flex-start;
-            align-items: flex-start;
+            /* 删除display:flex */
+
+            /* CRT 扫描线 */
+            background-image:
+                repeating-linear-gradient(0deg,
+                    rgba(255,255,255,0.022) 0px,
+                    rgba(255,255,255,0.022) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+        }
+        /* CRT 球面凸面蒙层 */
+        .ascii-monitor-screen::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            pointer-events:none;
+            background: radial-gradient(ellipse at center, transparent 65%, rgba(0,0,0,0.45) 100%);
+            border-radius:2px;
         }
 
-        .header-card {
-            font-family: 'Courier New', Courier, monospace;
+.dos-terminal-text {
+            font-family: 'IBM-VGA-8x16', monospace;
+            font-size: 13px; 
+            line-height: 1.0;
+            letter-spacing: 0;
             white-space: pre;
-            line-height: 1.2;
             background: transparent;
-            color: #ffffff;
-            border: none;
-            padding: 0;
-            font-size: 12px;
+            color: #c0c0c0;
+            padding: 4px;
             margin: 0;
-            text-shadow: 0 0 2px rgba(255, 255, 255, 0.7);
             width: 100%;
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+.screen-energystar {
+            position: absolute;
+            top: 14px;
+            right: 25px;
+            width: 210px; /* 💡 放大到你红框差不多的大尺寸 */
+            height: auto;
+            image-rendering: pixelated; /* 保证像素风放大时不糊、保持复古颗粒感 */
+            opacity: 0.9;
+            z-index: 10;
+            pointer-events: none;
         }
 
         .monitor-controls {
@@ -171,7 +200,7 @@
         }
 
         .monitor-brand {
-            font-family: "Courier New", monospace;
+            font-family: "IBM-VGA-8x16", monospace;
             font-size: 12px;
             font-weight: bold;
             color: #534f44;
@@ -228,7 +257,6 @@
             margin-top: -1px;
         }
 
-        /* 桌面键鼠套件 */
         .desk-peripherals {
             display: flex;
             align-items: flex-end;
@@ -318,7 +346,6 @@
             background: #c8c3b5;
         }
 
-        /* ===================== Win95 扫雷 3D 交互面板 ===================== */
         .category-header {
             width: 100%;
             background: var(--win95-bg);
@@ -354,7 +381,7 @@
             font-size: 11px;
             color: #555555;
             font-weight: bold;
-            font-family: 'Pixel-MSSansSerif', 'Courier New', monospace;
+            font-family: 'Pixel-MSSansSerif', monospace;
         }
 
         .rank-table-wrapper {
@@ -391,7 +418,6 @@
             border-bottom: 2px solid var(--win95-shadow-dark);
         }
 
-        /* 1:4:4:4 比例控制 —— 第一列：NATO 北约代码 (7%) */
         table.rank-table th:first-child,
         table.rank-table td.td-nato {
             width: 7% !important;
@@ -415,7 +441,6 @@
             display: inline-block;
         }
 
-        /* 1:4:4:4 比例控制 —— 后三列：陆/海/空军均等列 (各 31%) */
         table.rank-table th:not(:first-child),
         table.rank-table td:not(.td-nato) {
             width: 31% !important;
@@ -424,7 +449,6 @@
             background: transparent;
         }
 
-        /* 扫雷分组标题栏：强制统一字号与排版 */
         tr.group-header-row td {
             padding: 6px 10px !important;
             text-align: left !important;
@@ -434,32 +458,28 @@
             border-left: 2px solid var(--win95-shadow-dark);
             border-right: 2px solid var(--win95-light);
             border-bottom: 2px solid var(--win95-light);
-            font-family: 'Pixel-MSSansSerif', 'Courier New', monospace !important;
-            font-size: 12px !important; 
+            font-family: 'Pixel-MSSansSerif', monospace !important;
+            font-size: 12px !important;
             font-weight: bold !important;
             letter-spacing: 0.5px !important;
         }
 
-        /* 统一控制蓝条内所有子元素的字号，防止不同嵌套导致大小不一 */
         tr.group-header-row td * {
             font-size: 12px !important;
             color: #ffffff !important;
         }
 
-        /* ===================== 扫雷方块 (Minesweeper Tile) 3D 灰底卡片 ===================== */
         .country-box {
             flex: 1;
             min-width: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: var(--card-inner-bg); /* 扫雷经典灰底 `#C0C0C0` */
+            background: var(--card-inner-bg);
             padding: 0.5rem 0.3rem;
             text-align: center;
             position: relative;
             cursor: pointer;
-            
-            /* 1. 未点击状态：标准 3D 凸起扫雷方块 */
             border-top: 3px solid var(--win95-light);
             border-left: 3px solid var(--win95-light);
             border-right: 3px solid var(--win95-shadow-dark);
@@ -468,7 +488,6 @@
             transition: all 0.08s ease-in-out;
         }
 
-        /* 2. Hover 状态：亮灰方块 */
         .country-box:hover {
             background: #d4d4d4;
             border-top: 3px solid #ffffff;
@@ -477,7 +496,6 @@
             border-bottom: 3px solid #444444;
         }
 
-        /* 3. 按下/踩雷状态：方块完全下塌/凹陷 */
         .country-box:active {
             border-top: 3px solid var(--win95-shadow-dark);
             border-left: 3px solid var(--win95-shadow-dark);
@@ -502,11 +520,10 @@
             align-items: stretch;
         }
 
-        /* ===================== 响应式肩章容器 ===================== */
         [class*="insignia-img-holder"] {
             width: 100%;
             max-width: 100%;
-            height: clamp(3.8rem, 12vw, 6.5rem); 
+            height: clamp(3.8rem, 12vw, 6.5rem);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -549,15 +566,14 @@
         }
 
         .badge-adf {
-            background: #b45309 !important; /* 澳大利亚军用金棕 */
+            background: #b45309 !important;
             color: #ffffff !important;
         }
 
-        /* ===================== 文本流式自适应字号 ===================== */
         .rank-title-cn {
             display: block;
             width: 100%;
-            font-size: clamp(11px, 1.2vw, 13px); 
+            font-size: clamp(11px, 1.2vw, 13px);
             font-weight: bold;
             color: #000000;
             line-height: 1.2;
@@ -566,14 +582,13 @@
         .rank-title-en {
             display: block;
             width: 100%;
-            font-size: clamp(9px, 1vw, 11px); 
+            font-size: clamp(9px, 1vw, 11px);
             color: var(--win95-blue);
             font-weight: bold;
             line-height: 1.1;
             word-break: break-word;
         }
 
-        /* 职责说明框：Win95 灰底沉降凹槽 */
         .command-bar {
             background: var(--win95-bg);
             border-top: 2px solid var(--win95-shadow-dark);
@@ -592,9 +607,8 @@
             color: var(--win95-blue);
         }
 
-        /* ===================== 原版 Win95 纯色标题栏 ===================== */
         .win95-title-bar {
-            background: var(--win95-blue) !important; /* 纯正 Win95 激活标题栏深海军蓝 #000080 */
+            background: var(--win95-blue) !important;
             padding: 2px 3px 2px 4px;
             display: flex;
             justify-content: space-between;
@@ -606,7 +620,7 @@
             color: #ffffff;
             font-weight: bold;
             font-size: 11px;
-            font-family: "Pixel-MSSansSerif", "MS Sans Serif", sans-serif;
+            font-family: "Pixel-MSSansSerif", sans-serif;
             display: flex;
             align-items: center;
             gap: 4px;
@@ -627,7 +641,6 @@
             gap: 2px;
         }
 
-        /* 经典三联控制按钮 */
         .win95-btn {
             width: 16px;
             height: 14px;
@@ -640,7 +653,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: "Pixel-MSSansSerif", "MS Sans Serif", sans-serif;
+            font-family: "Pixel-MSSansSerif", sans-serif;
             font-size: 9px;
             font-weight: bold;
             color: #000000;
@@ -658,13 +671,12 @@
             padding: 1px 0 0 1px;
         }
 
-        /* ===================== 原版 Win95 程序菜单栏 (Menu Bar) ===================== */
         .win95-menu-bar {
             background: var(--win95-bg);
             padding: 2px 6px;
             display: flex;
             gap: 12px;
-            font-family: "Pixel-MSSansSerif", "MS Sans Serif", sans-serif;
+            font-family: "Pixel-MSSansSerif", sans-serif;
             font-size: 11px;
             color: #000000;
             border-bottom: 1px solid var(--win95-shadow-med);
@@ -685,7 +697,6 @@
             text-decoration: underline;
         }
 
-        /* ===================== Web 1.0 复古页脚样式 ===================== */
         .web10-footer {
             width: 100%;
             margin-top: 2rem;
@@ -695,7 +706,7 @@
             border-left: 3px solid var(--win95-light);
             border-right: 3px solid var(--win95-shadow-dark);
             border-bottom: 3px solid var(--win95-shadow-dark);
-            font-family: "Pixel-MSSansSerif", "MS Sans Serif", monospace;
+            font-family: "Pixel-MSSansSerif", monospace;
             font-size: 11px;
             color: #000000;
             display: flex;
@@ -770,7 +781,7 @@
             border-bottom: 2px solid var(--win95-light);
             padding: 3px 8px;
             color: #00ff00;
-            font-family: 'Courier New', monospace;
+            font-family: 'IBM-VGA-8x16', monospace;
             font-weight: bold;
             letter-spacing: 2px;
         }
@@ -798,14 +809,26 @@
             display: inline-block;
         }
 
-        /* ===================== 移动端响应式兼容媒体查询 ===================== */
+        .monitor-badge-energystar {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            width: 38px;
+            height: auto;
+            image-rendering: pixelated;
+            opacity: 0.9;
+            filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.4));
+            pointer-events: none;
+            z-index: 10;
+        }
+
         @media screen and (max-width: 768px) {
             .rank-table-wrapper {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
             }
 
-            table.rank-table th, 
+            table.rank-table th,
             table.rank-table td {
                 padding: 0.2rem !important;
             }
@@ -843,50 +866,58 @@
 
 
 <body>
-    <div class="container">
 
-        <!-- 直角 4:3 CRT显示器 + 外设套件 -->
+<div class="container">
+
         <div class="ascii-monitor-wrap">
-            <!-- 显示器主体 (4:3) -->
             <div class="ascii-monitor-bezel">
-                <div class="ascii-monitor-screen">
-<div class="header-card">
-<pre style="font-family: 'Courier New', monospace; margin: 0; padding: 0; line-height: 1.2;">
+
+                <!-- 屏幕内部黑框容器 (必须有 position: relative) -->
+                <div class="ascii-monitor-screen" style="position: relative;">
+
+                    <!-- 💡 Energy Star 完美契合在 Award Modular BIOS 上方的屏幕内部右上角 -->
+                    <img src="./CNAUSRank/energystar.png" alt="Energy Star" class="screen-energystar"
+                         onerror="this.style.display='none';">
+
+                    <div class="dos-terminal-text">Award Modular BIOS v4.51PG, An Energy Star Ally
+Copyright (C) 1984-95, Award Software, Inc.
+
+PENTIUM-CPU at 133MHz
+Memory Test : <span style="color: #00ff00;">65536K OK</span>
+
+Award Plug and Play BIOS Extension v1.0A
+Initialize W95-PCI Bus Services... DONE
+HMA loaded : High Memory Area available at segment F800h
+C:\DOS\HIMEM.SYS loaded.
+C:\DOS\EMM386.EXE Driver installed.
+
 ═════════════════════════════════════════════════════════════════════════════════════════════════════════
  [SYSTEM] PLA - ADF MILITARY RANK COMPARISON
 ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-</pre>
-<div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-<pre style="font-family: 'Courier New', monospace; font-size: 11px; line-height: 1.1; margin: 0; font-weight: bold;">
- ██████╗ ██╗      █████╗       █████╗ ██████╗ ███████╗
- ██╔══██╗██║     ██╔══██╗     ██╔══██╗██╔══██╗██╔════╝   -- MADE BY YL --
- ██████╔╝██║     ███████║ ██╗ ███████║██║  ██║█████╗     (C) Last Updated Aug 2026
- ██╔═══╝ ██║     ██╔══██║ ╚═╝ ██╔══██║██║  ██║██╔══╝
- ██║     ███████╗██║  ██║     ██║  ██║██████╔╝██║
- ╚═╝     ╚══════╝╚═╝  ╚═╝     ╚═╝  ╚═╝╚═════╝ ╚═╝
-</pre>
-<pre style="font-family: 'Courier New', monospace; font-size: 10px; line-height: 1.05; color: #38bdf8; margin: 0; font-weight: bold;">
-       __  |\
-   ,'`/  (,| \
- ,'   |   |    \
-(     |----|____\
- \   ,|_,  |   ./
-  (_/    `^|`~,/
-           `-^'
-             __
-             \/
-</pre>
-</div>
-<pre style="font-family: 'Courier New', monospace; margin: 0; padding: 0; line-height: 1.2;">
+ ██████╗ ██╗      █████╗       █████╗ ██████╗ ███████╗                                   __  |\
+ ██╔══██╗██║     ██╔══██╗     ██╔══██╗██╔══██╗██╔════╝    -- MADE BY YL --            ,'`/  (,| \
+ ██████╔╝██║     ███████║ ██╗ ███████║██║  ██║█████╗      (C) Last Updated Aug 2026 ,'   |   |    \
+ ██╔═══╝ ██║     ██╔══██║ ╚═╝ ██╔══██║██║  ██║██╔══╝                                 (     |----|____\
+ ██║     ███████╗██║  ██║     ██║  ██║██████╔╝██║                                     \   ,|_,  |   ./
+ ╚═╝     ╚══════╝╚═╝  ╚═╝     ╚═╝  ╚═╝╚═════╝ ╚═╝                                      (_/    `^|`~,/
+                                                                                             `-^'
+                                                                                               __
+                                                                                               \/
 ─────────────────────────────────────────────────────────────────────────────────────────────────────────
  [中澳两军军衔完整对照表] PLA ↔ ADF NATO OF/OR 层级、肩章、编制、指挥权责对照
 ═════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+MS-DOS Version 6.22
+(C)Copyright Microsoft Corp 1981-1994.
+
+C:\MILITARY\RANKS> RANK_MATRIX.EXE /ALL_BRANCHES
+Loading Military Hierarchy Database [OK]
+Executing Vector Analysis...
+
 C:\MILITARY\RANKS> <span class="blink">_</span>
-</pre>
 </div>
                 </div>
 
-                <!-- 控制按钮 + 90年代经典高阶品牌铭牌 -->
                 <div class="monitor-controls">
                     <div class="monitor-brand">NEC MultiSync 4FGe / COLOUR CRT DISPLAY</div>
                     <div class="monitor-buttons">
@@ -897,11 +928,9 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                 </div>
             </div>
 
-            <!-- 3D 梯形底座 -->
             <div class="ascii-monitor-stand"></div>
             <div class="ascii-monitor-base"></div>
 
-            <!-- 桌面键盘和双键滚球鼠标 -->
             <div class="desk-peripherals">
                 <div class="retro-keyboard">
                     <div class="key-row">
@@ -952,6 +981,7 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
         <!-- ================================================================= -->
         <!-- 1. 军官层级 (OFFICERS) -->
         <!-- ================================================================= -->
+
         <div class="category-header">
             <div class="category-title">
                 <span>[+] 1. OFFICERS / 军官层级</span>
