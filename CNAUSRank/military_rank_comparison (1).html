@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中澳两军军衔对照表 - Yunjie Liu</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --box-bg: #151c2c;
+            --box-border: #2b384e;
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-gold: #fbbf24;
+            --accent-blue: #38bdf8;
+            --accent-green: #10b981;
+            --accent-red: #f43f5e;
+            /* Service Accents */
+            --army-color: #10b981;
+            --navy-color: #0284c7;
+            --air-color: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px 15px 40px 15px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* HEADER SECTION - 修正了边距与绝对定位的承接 */
+        .header-card {
+            position: relative;
+            width: 100%;
+            max-width: 1350px;
+            border: 2px dashed rgba(251, 191, 36, 0.4);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border-radius: 12px;
+            padding: 24px 20px 18px 20px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0.5);
+        }
+
+        .header-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent-gold);
+            color: #0b0f19;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        .header-title-main {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            margin: 6px 0 0 0;
+            line-height: 1.3;
+        }
+
+        .header-title-sub {
+            font-size: 13px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* CATEGORY SECTION HEADER */
+        .category-header {
+            width: 100%;
+            max-width: 1350px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--box-border);
+            border-left: 4px solid var(--accent-gold);
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-top: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* COMPARISON TABLE FRAMEWORK */
+        .rank-table-wrapper {
+            width: 100%;
+            max-width: 1350px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            background: var(--box-bg);
+            border: 1px solid var(--box-border);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0.3);
+        }
+
+        table.rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 12px;
+            min-width: 1200px;
+        }
+
+        table.rank-table th {
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--text-sub);
+            padding: 12px 14px;
+            border-bottom: 2px solid var(--box-border);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        table.rank-table th.th-army {
+            border-top: 3px solid var(--army-color);
+            color: var(--army-color);
+        }
+
+        table.rank-table th.th-navy {
+            border-top: 3px solid var(--navy-color);
+            color: var(--navy-color);
+        }
+
+        table.rank-table th.th-air {
+            border-top: 3px solid var(--air-color);
+            color: var(--air-color);
+        }
+
+        table.rank-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--box-border);
+            vertical-align: top;
+            width: 31%;
+        }
+
+        table.rank-table td.td-nato {
+            width: 7%;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        table.rank-table tr:hover {
+            background: rgba(56, 189, 248, 0.02);
+        }
+
+        /* COMPONENT STYLES */
+        .nato-code {
+            font-weight: 800;
+            color: var(--accent-gold);
+            font-size: 12px;
+            background: rgba(251, 191, 36, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            display: inline-block;
+        }
+
+        .rank-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* 横向并排容器 */
+        .country-pair-row {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .country-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 4px 6px;
+            /* 缩小内边距适配小肩章 */
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        /* ========== 肩章全局缩小核心修改 ========== */
+        .insignia-img-holder,
+        .insignia-img-holder-200h {
+            width: 50px;
+            height: 110px;
+            /* 原200px大幅缩小 */
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px auto;
+            flex-shrink: 0;
+        }
+
+        /* 中国海军双拼（肩章+袖章）专用宽容器 */
+        .insignia-img-holder-dual {
+            width: 120px;
+            height: 110px;
+            /* 同步缩小高度 */
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0 auto 6px auto;
+            flex-shrink: 0;
+        }
+
+        /* 澳大利亚海军专用容器：宽度 100px，高度自适应 */
+        .insignia-img-holder-wide {
+            width: 200px;
+            min-height: 110px;
+            height: auto;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px auto;
+            flex-shrink: 0;
+        }
+
+        /* 统一图片缩放控制 */
+        .insignia-img-holder img,
+        .insignia-img-holder-200h img,
+        .insignia-img-holder-dual img {
+            max-height: 110px;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0.6));
+        }
+
+        /* 100px 宽度 SVG 图片特规 */
+        .insignia-img-holder-wide img {
+            width: 100px;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0.6));
+        }
+
+        .rank-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            width: 100%;
+        }
+
+        .badge-country {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .badge-pla {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #ef4444;
+        }
+
+        .badge-adf {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .rank-title-cn {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .rank-title-en {
+            font-size: 10.5px;
+            color: var(--text-sub);
+        }
+
+        .command-bar {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 3px solid var(--accent-blue);
+            padding: 6px 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 11px;
+            color: var(--text-sub);
+            line-height: 1.35;
+        }
+
+        .command-bar strong {
+            color: var(--accent-blue);
+        }
+
+        /* FOOTER */
+        .footer-card {
+            width: 100%;
+            max-width: 1350px;
+            margin-top: 10px;
+            padding: 12px 18px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px dashed var(--box-border);
+            border-radius: 6px;
+            text-align: center;
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 头部卡片 -->
+        <div class="header-card">
+            <div class="header-badge">MILITARY RANK COMPARISON</div>
+            <div class="header-title-main">中澳两军军衔完整对照表</div>
+            <div class="header-title-sub">PLA ↔ ADF NATO OF/OR 层级、肩章、编制、指挥权责对照</div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 0. 免责与说明 (DISCLAIMER & NOTICE) -->
+        <!-- ================================================================= -->
+        <div
+            style="width: 100%; max-width: 1350px; background: rgba(30, 41, 59, 0.5); border: 1px solid var(--box-border); border-left: 4px solid var(--accent-blue); padding: 10px 14px; border-radius: 6px; margin-top: 10px; margin-bottom: 16px; font-size: 11px; color: var(--text-sub); display: flex; align-items: flex-start; gap: 8px;">
+            <span style="font-size: 14px; line-height: 1;">💡</span>
+            <div>
+                <strong style="color: var(--accent-blue);">对比说明与免责声明：</strong>
+                本表军衔与职务对应关系仅供公开资料参考。解放军与澳大利亚国防军编制、指挥体系存在结构性差异，不存在完全一对一平级，大校设为OF-5+超阶校官、澳准将OF-6为将官是本表统一对标规则；三军总军士长为澳军专属任命岗位，无北约标准OR编码；所有兵力区间为标准和平编制参考。
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 1. 军官层级 (OFFICERS) -->
+        <!-- ================================================================= -->
+        <div class="category-header">
+            <div class="category-title">
+                <span>🎖️ 1. OFFICERS / 军官层级</span>
+                <span style="font-size: 12px; color: var(--text-sub); font-weight: normal;">(OF-1 ~ OF-9)</span>
+            </div>
+            <span style="font-size: 11px; color: var(--accent-gold);">Command & Tactical Leadership</span>
+        </div>
+        <div class="rank-table-wrapper">
+            <table class="rank-table">
+                <thead>
+                    <tr>
+                        <th class="th-nato">NATO</th>
+                        <th class="th-army">⚔️ ARMY / 陆军</th>
+                        <th class="th-navy">⚓ NAVY / 海军</th>
+                        <th class="th-air">✈️ AIR FORCE / 空军</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ------------------------------------------------------------- -->
+                    <!-- 分组 1: 将官层级 (FLAG / GENERAL OFFICERS) -->
+                    <!-- ------------------------------------------------------------- -->
+                    <tr class="group-header-row"
+                        style="background: rgb(48, 47, 51); border-top: 2px solid var(--accent-gold); border-bottom: 1px solid var(--box-border);">
+                        <td colspan="4" style="padding: 8px 12px; text-align: left;">
+                            <span
+                                style="color: var(--accent-gold); font-weight: 800; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase;">
+                                🚩 FLAG & GENERAL OFFICERS / 将官层级 (OF-7 ~ OF-9)
+                            </span>
+                            <span style="color: var(--text-sub); font-size: 11px; margin-left: 10px;">
+                                — 战略与战役级指挥官 (Strategic & Operational Command)
+                            </span>
+                        </td>
+                    </tr>
+                    <!-- 上将 OF-9 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-9</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0720-GEN.png" alt="PLA"
+                                                onerror="this.remove(); this.parentNode.innerText='PLA Army';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">上将 (★★★)</span>
+                                            <span class="rank-title-en">General (GEN)</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_General_2025.svg" alt="ADF"
+                                                onerror="this.remove(); this.parentNode.innerText='ADF Army';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">四星上将 General</span>
+                                            <span class="rank-title-en">GEN (仅限陆军出身CDF)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>
+                                    <span style="color:#fff;">PLA：正战区职（战区/军种司令员，辖区数十万兵力）；</span>
+                                    <span style="color:#38bdf8;">ADF：仅全军国防军总长(CDF)授此四星衔，全国仅1人</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0720-GEN.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0720-GEN.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军上将</span>
+                                            <span class="rank-title-en">Admiral (ADM)</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-9-collected.svg" alt="ADF Navy"
+                                                onerror="this.remove(); this.parentNode.innerText='ADF Navy';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">海军上将 Admiral</span>
+                                            <span class="rank-title-en">ADM (仅限海军出身CDF)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>
+                                    <span style="color:#fff;">PLA：正战区职海军司令员；</span>
+                                    <span style="color:#38bdf8;">ADF：仅国防军总长授予，海军日常最高为VADM三星</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0720-GEN.png" alt="PLAAF"
+                                                onerror="this.remove(); this.parentNode.innerText='PLA Air Force';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军上将</span>
+                                            <span class="rank-title-en">Air Force General</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O10(OF9)_ACM_rank_ins.svg" alt="RAAF ACM"
+                                                onerror="this.remove(); this.parentNode.innerText='RAAF ACM';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">空军上将 Air Chief Marshal</span>
+                                            <span class="rank-title-en">ACM (仅限空军出身CDF)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>
+                                    <span style="color:#fff;">PLA：正战区职空军司令员；</span>
+                                    <span style="color:#38bdf8;">ADF：仅空军出身CDF授予四星，空军总长为AM三星</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 中将 OF-8 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-8</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0719-LTG.png" alt="PLA" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">中将 (★★)</span>
+                                            <span class="rank-title-en">Lieutenant General (LTG)</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Lieutenant_General_2025.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">三星中将 Lieutenant General</span>
+                                            <span class="rank-title-en">LTGEN (3-Star OF-8)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥&岗位说明：</strong>
+                                    <span style="color:#fff;">PLA：副战区、军种副职，下辖多集团军总兵力10万+，机关职能岗极少配中将；</span>
+                                    <span style="color:#38bdf8;">ADF：陆军总长、联合作战司令、国防副司令、情报人事等顶层行政主管均授三星，行政岗位数量多</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0719-LTG.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0719-LTG.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军中将</span>
+                                            <span class="rank-title-en">Vice Admiral</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-8-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">海军中将 Vice Admiral</span>
+                                            <span class="rank-title-en">VADM (澳海军现役最高常规军衔)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥&岗位说明：</strong>
+                                    <span style="color:#fff;">PLA：战区海军、海军总部副职；</span>
+                                    <span style="color:#38bdf8;">ADF：海军总长、国防副司令、海上系统等跨领域行政主官均可授予VADM三星</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0719-LTG.png" alt="PLAAF" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军中将</span>
+                                            <span class="rank-title-en">Air Force Lieutenant General</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O9_(OF8)_AIRMSHL_rank_ins.svg" alt="RAAF AIRMSHL"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">空军中将 Air Marshal</span>
+                                            <span class="rank-title-en">AM (3-Star OF-8)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥&岗位说明：</strong>
+                                    <span style="color:#fff;">PLA：战区空军、空军总部副职；</span>
+                                    <span style="color:#38bdf8;">ADF：空军总长、太空/装备/联合作战战略部门负责人均授三星</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- 少将 OF-7 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-7</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0718-MG.png" alt="PLA" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">少将 (★)</span>
+                                            <span class="rank-title-en">Major General (MG)</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Major_General_2025.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">两星少将 Major General</span>
+                                            <span class="rank-title-en">MAJGEN (2-Star)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>
+                                    <span style="color:#fff;">PLA：正军职（集团军/省军区，编制3–5万人，无师级少将）；</span>
+                                    <span style="color:#38bdf8;">ADF：陆军副总长、师/联合特遣部队（1–1.4万人）</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0718-MG.png" alt="PLAN Shoulder" onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0718-MG.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军少将</span>
+                                            <span class="rank-title-en">Rear Admiral</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-7-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">海军少将 Rear Admiral</span>
+                                            <span class="rank-title-en">RADM (2-Star)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>
+                                    <span style="color:#fff;">PLA：舰队、海军基地、军级主官；</span>
+                                    <span style="color:#38bdf8;">ADF：海军副总长、海上/系统司令部司令</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0718-MG.png" alt="PLAAF" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军少将</span>
+                                            <span class="rank-title-en">Air Force Major General</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O8(OF7)_AVM_rank_ins.svg" alt="RAAF AVM"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">空军少将 Air Vice-Marshal</span>
+                                            <span class="rank-title-en">AVM (2-Star)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>
+                                    <span style="color:#fff;">PLA：空降兵军、大型空军基地主官；</span>
+                                    <span style="color:#38bdf8;">ADF：空军副总长、空中作战司令部司令</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- ------------------------------------------------------------- -->
+                    <!-- 分组 2: 校官层级 (FIELD OFFICERS OF-3 ~ OF-6) -->
+                    <!-- ------------------------------------------------------------- -->
+                    <tr class="group-header-row"
+                        style="background: rgba(56, 189, 248, 0.08); border-top: 2px solid var(--accent-blue); border-bottom: 1px solid var(--box-border);">
+                        <td colspan="4" style="padding: 8px 12px; text-align: left;">
+                            <span
+                                style="color: var(--accent-blue); font-weight: 800; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase;">
+                                ⚔️ FIELD OFFICERS / 校官层级 (OF-3 ~ OF-6)
+                            </span>
+                            <span style="color: var(--text-sub); font-size: 11px; margin-left: 10px;">
+                                — 旅/团/营级中坚战术指挥官 (Field & Operational Command)
+                            </span>
+                        </td>
+                    </tr>
+                    <!-- OF-6 准将/大校（OF-5+超阶校官） -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-6</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0717-SNC.png" alt="PLA Sr.Col" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">大校 (两杠四星 · OF-5+超阶)</span>
+                                            <span class="rank-title-en">Senior Colonel (OF-5+)</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Brigadier_2025.svg" alt="ADF Brig"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">准将</span>
+                                            <span class="rank-title-en">Brigadier (OF-6 将官)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥区分：</strong>PLA大校：副师/合成副旅（4000–6000人，校官无将官权限）；ADF准将：独立作战旅（3000–5000人，法定将官）
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0717-SNC.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0717-SNC.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军大校 (OF-5+)</span>
+                                            <span class="rank-title-en">Senior Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-6-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">海军准将</span>
+                                            <span class="rank-title-en">Commodore (CDRE)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>PLA：驱逐舰支队/大型海勤基地；ADF：远洋特遣舰队总指挥
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0717-SNC.png" alt="PLAAF Sr.Col" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军大校 (OF-5+)</span>
+                                            <span class="rank-title-en">Senior Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O7_(OF6)_AIRCDRE_rank_ins.svg" alt="RAAF AIRCDRE"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">空军准将</span>
+                                            <span class="rank-title-en">Air Commodore (AIRCDRE)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>PLA：航空兵副师/大型空军基地；ADF：战术航空联队指挥官
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- OF-5 上校 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-5</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0716-COL.png" alt="PLA Col" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">上校 (两杠三星)</span>
+                                            <span class="rank-title-en">Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Colonel_2025.svg" alt="ADF Col"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">Colonel</span>
+                                            <span class="rank-title-en">COL</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>合成旅长 / 团级单位 (1500-3000人)
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0716-COL.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0716-COL.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军上校</span>
+                                            <span class="rank-title-en">Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-5-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">Captain</span>
+                                            <span class="rank-title-en">CAPT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>主力驱逐舰/护卫舰舰长、基地主官
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0716-COL.png" alt="PLAAF Col" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军上校</span>
+                                            <span class="rank-title-en">Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O6_(OF5)_GPCAPT_rank_ins.svg" alt="RAAF GPCAPT"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">Group Captain</span>
+                                            <span class="rank-title-en">GPCAPT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>航空兵旅长、飞行大队主官
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- OF-4 中校 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-4</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0715-LTC.png" alt="PLA LtC" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">中校 (两杠二星)</span>
+                                            <span class="rank-title-en">Lieutenant Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Lieutenant_Colonel_2025.svg" alt="ADF LtCol"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">Lt Colonel</span>
+                                            <span class="rank-title-en">LTCOL</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>合成营长、独立营级单位 (400-1000人)
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0715-LTC.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0715-LTC.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军中校</span>
+                                            <span class="rank-title-en">Lieutenant Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-4-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">Commander</span>
+                                            <span class="rank-title-en">CMDR</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>护卫舰、常规潜艇艇长
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0715-LTC.png" alt="PLAAF LtC" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军中校</span>
+                                            <span class="rank-title-en">Lieutenant Colonel</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O5_(OF4)_WGCDR_rank_ins.svg" alt="RAAF WGCDR"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">Wing Commander</span>
+                                            <span class="rank-title-en">WGCDR</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>飞行中队长、场站副职主官
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- OF-3 少校 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-3</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0714-MAJ.png" alt="PLA Maj" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">少校 (两杠一星)</span>
+                                            <span class="rank-title-en">Major</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Major_2025.svg" alt="ADF Maj"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">Major</span>
+                                            <span class="rank-title-en">MAJ</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>副营长、营参谋长、特战连长 (100-400人)
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0714-MAJ.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0714-MAJ.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军少校</span>
+                                            <span class="rank-title-en">Major</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-3-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">Lt Commander</span>
+                                            <span class="rank-title-en">LCDR</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>舰艇作战/机电部门长
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0714-MAJ.png" alt="PLAAF Maj" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军少校</span>
+                                            <span class="rank-title-en">Major</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O4_(OF3)_SQNLDR_rank_ins.svg" alt="RAAF SQNLDR"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">Squadron Leader</span>
+                                            <span class="rank-title-en">SQNLDR</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>资深机长、飞行大队副职
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- ------------------------------------------------------------- -->
+                    <!-- 分组 3: 尉官层级 (COMPANY OFFICERS OF-1 ~ OF-2) -->
+                    <!-- ------------------------------------------------------------- -->
+                    <tr class="group-header-row"
+                        style="background: rgba(16, 185, 129, 0.08); border-top: 2px solid var(--accent-green); border-bottom: 1px solid var(--box-border);">
+                        <td colspan="4" style="padding: 8px 12px; text-align: left;">
+                            <span
+                                style="color: var(--accent-green); font-weight: 800; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase;">
+                                🗡️ COMPANY OFFICERS / 尉官层级 (OF-1 ~ OF-2)
+                            </span>
+                            <span style="color: var(--text-sub); font-size: 11px; margin-left: 10px;">
+                                — 连/排级基层战术执行官 (Junior Tactical Command)
+                            </span>
+                        </td>
+                    </tr>
+                    <!-- OF-2 上尉 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-2</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0713-CPT.png" alt="PLA Capt" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">上尉 (一杠三星)</span>
+                                            <span class="rank-title-en">Captain</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Captain_2025.svg" alt="ADF Capt"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">Captain</span>
+                                            <span class="rank-title-en">CAPT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>步兵/装甲连长 (80-150人)
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0713-CPT.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0713-CPT.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军上尉</span>
+                                            <span class="rank-title-en">Captain</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-2-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">Lieutenant</span>
+                                            <span class="rank-title-en">LEUT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>小型舰艇艇长、部门副职
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0713-CPT.png" alt="PLAAF Capt" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军上尉</span>
+                                            <span class="rank-title-en">Captain</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O3_(OF2)_FLTLT_rank_ins.svg" alt="RAAF FLTLT"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">Flight Lt</span>
+                                            <span class="rank-title-en">FLTLT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>主战飞机机长、地勤连长
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- OF-1 中尉/少尉 -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OF-1</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0712-1LT.png" alt="PLA Lt" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">中尉 / 少尉</span>
+                                            <span class="rank-title-en">Lt / 2nd Lt</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_Lieutenant_2025.svg" alt="ADF Lt"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">Lieutenant / 2Lt</span>
+                                            <span class="rank-title-en">LT / 2LT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>步兵排长 (30-40人)、基层参谋
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0712-1LT.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
+                                            <img src="./PLANF-Sleeve-0712-1LT.png" alt="PLAN Sleeve"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军 (肩章/袖章)</span>
+                                            <span class="rank-title-cn">海军中尉 / 少尉</span>
+                                            <span class="rank-title-en">Lt / Sub-Lt</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australia-Navy-OF-1-collected.svg" alt="ADF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">Sub Lieutenant</span>
+                                            <span class="rank-title-en">SLEG</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>舰艇分队长、见习战位军官
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0712-1LT.png" alt="PLAAF Lt" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军中尉 / 少尉</span>
+                                            <span class="rank-title-en">Lt / 2nd Lt</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_O2_(OF1)_FLGOFF_rank_ins.svg" alt="RAAF FLGOFF"
+                                                onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">Flying Officer</span>
+                                            <span class="rank-title-en">FGOFF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>指挥级别：</strong>副排长、新手飞行员、地勤技术军官
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+
+
+<!-- ================================================================= -->
+        <!-- 2. 士官与士兵层级 (NCOs & ENLISTED) -->
+        <!-- ================================================================= -->
+        <div class="category-header" style="border-left-color: var(--accent-blue);">
+            <div class="category-title" style="color: var(--accent-blue);">
+                <span>🔰 2. NON-COMMISSIONED OFFICERS & ENLISTED / 士官与士兵层级</span>
+                <span style="font-size: 12px; color: var(--text-sub); font-weight: normal;">(OR-1 to OR-9)</span>
+            </div>
+            <span style="font-size: 11px; color: var(--accent-blue);">Warrant Officers, NCO Backbone & Enlisted Operators</span>
+        </div>
+
+        <div class="rank-table-wrapper">
+            <table class="rank-table">
+                <thead>
+                    <tr>
+                        <th class="th-nato">北约编码</th>
+                        <th class="th-army">⚔️ ARMY / 陆军</th>
+                        <th class="th-navy">⚓ NAVY / 海军</th>
+                        <th class="th-air">✈️ AIR FORCE / 空军</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- 分组：澳三军专属全军总军士长（无北约OR编码） -->
+                    <tr class="group-header-row" style="background: rgba(180, 83, 9, 0.15); border-top: 2px solid var(--accent-gold);">
+                        <td colspan="4" style="padding:8px 12px;">
+                            <span style="color: #b45309; font-weight: bold; font-size: 12px; text-transform: uppercase;">👑 ADF三军总军士长 · 特设任命岗位（无标准OR编码）</span>
+                            <span style="color: #475569; font-size: 11px; margin-left: 10px; font-weight: 600;">全军唯一士官行政首长，不属于标准化OR军衔序列</span>
+                        </td>
+                    </tr>
+                    <tr style="background: rgba(15, 23, 42, 0.03);">
+                        <td class="td-nato">
+                            <span class="nato-code" style="background: rgba(217, 119, 6, 0.12); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.3); font-weight: bold; padding: 2px 6px; border-radius: 4px;">特设岗位衔</span>
+                            <div style="font-size: 10px; color: #92400e; margin-top: 5px; line-height: 1.2; font-weight: 700;">
+                                无北约OR编码<br>三军各仅1人在岗
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">无全军统一士官总长岗位</span>
+                                            <span class="rank-title-en">No Equivalent Appointment</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_OR-9b_(2025).svg" alt="ADF RSM-A" onerror="this.remove(); this.parentNode.innerText='ADF RSM-A';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">陆军总军士长 RSM-A</span>
+                                            <span class="rank-title-en">Regimental Sergeant Major of the Army</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>全陆军士兵与士官最高行政代表，全军仅1人任命
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">无对应岗位衔</span>
+                                            <span class="rank-title-en">No Equivalent Appointment</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./Royal_Australian_Navy_OR-9b.svg" alt="RAN WO-N Shoulder" onerror="this.remove();">
+                                            <img src="./Royal_Australian_Navy_(sleeves)_OR-9b.svg" alt="RAN WO-N Sleeve" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">海军总军士长 WO-N</span>
+                                            <span class="rank-title-en">Warrant Officer of the Navy</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>皇家海军水兵与士官最高代表，全军仅1人在岗
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">无对应岗位衔</span>
+                                            <span class="rank-title-en">No Equivalent Appointment</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_E9_(OR9)_WOFF-AF_rank_ins.svg" alt="WOFF-AF" onerror="this.remove(); this.parentNode.innerText='WOFF-AF';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">空军总军士长 WOFF-AF</span>
+                                            <span class="rank-title-en">Warrant Officer of the Air Force</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>皇家空军全体士官最高负责人，单一任命岗
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 分组：高级军士/准尉 OR-9 -->
+                    <tr class="group-header-row" style="background: rgba(180, 83, 9, 0.12); border-top: 2px solid #b45309;">
+                        <td colspan="4" style="padding:8px 12px;">
+                            <span style="color: #b45309; font-weight: bold; font-size: 12px; text-transform: uppercase;">👑 顶级军士 & 准尉层级 OR-9</span>
+                            <span style="color: #475569; font-size: 11px; margin-left: 10px; font-weight: 600;">全军顶级技术专家、总兵头目衔级</span>
+                        </td>
+                    </tr>
+                    <!-- OR-9 (PLA 一级军士长/二级军士长 - ADF WO1/WO) -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OR-9</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0709-1CSGT.png" alt="一级军士长" onerror="this.remove(); this.parentNode.innerText='一级/二级军士长';">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">一级军士长 / 二级军士长</span>
+                                            <span class="rank-title-en">Senior Chief / Chief Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_OR-9a_(2025).svg" alt="WO1" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">一级准尉 WO1</span>
+                                            <span class="rank-title-en">Warrant Officer Class 1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>差异：</strong>PLA一、二级军士长同属OR-9顶级技术兵；澳WO1具备皇家特许委任状
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0709-1CSGT.png" alt="海军一级军士长" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军一级/二级军士长</span>
+                                            <span class="rank-title-en">Senior Chief / Chief Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./Royal_Australian_Navy_OR-9a.svg" alt="RAN WO肩章" onerror="this.remove();">
+                                            <img src="./Royal_Australian_Navy_(sleeves)_OR-9a.svg" alt="RAN WO袖章" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">准尉 WO</span>
+                                            <span class="rank-title-en">Warrant Officer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>舰艇全系统总技术把关士官/准尉
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0709-1CSGT.png" alt="空军一级军士长" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军一级/二级军士长</span>
+                                            <span class="rank-title-en">Senior Chief / Chief Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_E9_(OR9)_WOFF_rank_ins_01.svg" alt="WOFF" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">空军准尉 WOFF</span>
+                                            <span class="rank-title-en">Warrant Officer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>航空兵机务与战勤顶级技术专家
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 分组：资深高级士官 OR-8 -->
+                    <tr class="group-header-row" style="background: rgba(180, 83, 9, 0.08); border-top: 2px solid #d97706;">
+                        <td colspan="4" style="padding:8px 12px;">
+                            <span style="color: #d97706; font-weight: bold; font-size: 12px; text-transform: uppercase;">🎖️ 资深高级士官层级 OR-8</span>
+                            <span style="color: #475569; font-size: 11px; margin-left: 10px; font-weight: 600;">营连级行政士官长、分系统专业主管</span>
+                        </td>
+                    </tr>
+                    <!-- OR-8 (PLA 三级军士长 - ADF WO2 / CPO / FSGT) -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OR-8</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0707-3CSGT.png" alt="三级军士长" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">三级军士长</span>
+                                            <span class="rank-title-en">Master Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_OR-8_(2025).svg" alt="WO2" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">二级准尉 WO2</span>
+                                            <span class="rank-title-en">Warrant Officer Class 2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>对应：</strong>PLA三级军士长对应澳陆军WO2（连队军士长/CSM级）
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0707-3CSGT.png" alt="海军三级军士长" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军三级军士长</span>
+                                            <span class="rank-title-en">Master Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./Royal_Australian_Navy_OR-8.svg" alt="CPO肩章" onerror="this.remove();">
+                                            <img src="./Royal_Australian_Navy_(sleeves)_OR-8.svg" alt="CPO袖章" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">首席士官 CPO</span>
+                                            <span class="rank-title-en">Chief Petty Officer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>舰艇分系统专业主管士官
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0707-3CSGT.png" alt="空军三级军士长" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军三级军士长</span>
+                                            <span class="rank-title-en">Master Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_E_8(OR8)_FSGT_rank_ins.svg" alt="FSGT" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">飞行军士长 FSGT</span>
+                                            <span class="rank-title-en">Flight Sergeant</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>航空兵中队维修及地勤管理骨干
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 分组：中级士官 OR-7 ~ OR-5 -->
+                    <tr class="group-header-row" style="background: rgba(30, 58, 138, 0.08); border-top: 2px solid var(--accent-blue);">
+                        <td colspan="4" style="padding:8px 12px;">
+                            <span style="color:var(--accent-blue);font-weight:bold;font-size:12px;text-transform:uppercase;">⚔️ 中级士官层级 OR-7 / OR-6 / OR-5</span>
+                            <span style="color:#475569;font-size:11px;margin-left:10px;font-weight:600;">排班组指挥、战术与技术骨干</span>
+                        </td>
+                    </tr>
+                    <!-- OR-7 (PLA 一级上士 - ADF SSGT / 海空军空缺) -->
+                    <tr>
+                        <td class="td-nato">
+                            <span class="nato-code">OR-7</span>
+                            <div style="font-size: 9px; color: #dc2626; margin-top: 3px; line-height: 1.1;">澳海空军无此衔</div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0706-4CSGT.png" alt="一级上士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">一级上士</span>
+                                            <span class="rank-title-en">Staff Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./au staff sergeant.png" alt="SSGT" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">高级上士 SSGT</span>
+                                            <span class="rank-title-en">Staff Sergeant</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>差异：</strong>PLA三军设一级上士；澳军仅陆军保留SSGT，海空军直跨OR-8至OR-6
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0706-4CSGT.png" alt="海军一级上士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军一级上士</span>
+                                            <span class="rank-title-en">Staff Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">OR-7空缺（CPO直跨PO）</span>
+                                            <span class="rank-title-en">No Equivalent Rank</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>说明：</strong>澳海军CPO(OR-8)下一级直接为PO(OR-6)
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0706-4CSGT.png" alt="空军一级上士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军一级上士</span>
+                                            <span class="rank-title-en">Staff Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">OR-7空缺（FSGT直跨SGT）</span>
+                                            <span class="rank-title-en">No Equivalent Rank</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>说明：</strong>澳空军FSGT(OR-8)下一级直接为SGT(OR-6)
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OR-6 (PLA 二级上士 - ADF SGT / PO / SGT) -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OR-6</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0705-SSG.png" alt="二级上士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">二级上士</span>
+                                            <span class="rank-title-en">Sergeant First Class</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_OR-6_(2025).svg" alt="SGT" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">中士 SGT</span>
+                                            <span class="rank-title-en">Sergeant</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>职权：</strong>资深班长、排长辅助骨干
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0705-SSG.png" alt="海军二级上士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军二级上士</span>
+                                            <span class="rank-title-en">Sergeant First Class</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./Royal_Australian_Navy_OR-6.svg" alt="PO肩章" onerror="this.remove();">
+                                            <img src="./Royal_Australian_Navy_(sleeves)_OR-6.svg" alt="PO袖章" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">海军中士 PO</span>
+                                            <span class="rank-title-en">Petty Officer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>职权：</strong>舰艇战位组长、战勤主管
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0705-SSG.png" alt="空军二级上士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军二级上士</span>
+                                            <span class="rank-title-en">Sergeant First Class</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_E_6(OR6)_SGT_rank_ins.svg" alt="空军SGT" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">中士 SGT</span>
+                                            <span class="rank-title-en">Sergeant</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>职权：</strong>地勤机务维修班组负责人
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OR-5 (PLA 中士 - ADF CPL / LS / CPL) -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OR-5</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0704-SGT.png" alt="中士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">中士</span>
+                                            <span class="rank-title-en">Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_OR-5_CPL.svg" alt="CPL" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">下士 CPL</span>
+                                            <span class="rank-title-en">Corporal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>职权：</strong>PLA中士对应澳陆军下士(CPL)，担任步兵班班长或副班长
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0704-SGT.png" alt="海军中士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军中士</span>
+                                            <span class="rank-title-en">Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./RAN_OR5_LS.svg" alt="LS肩章" onerror="this.remove();">
+                                            <img src="./RAN_Sleeve_LS.svg" alt="LS袖章" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">资深水兵 LS</span>
+                                            <span class="rank-title-en">Leading Seaman</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>职权：</strong>舰艇基础战位组长、战术操作骨干
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0704-SGT.png" alt="空军中士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军中士</span>
+                                            <span class="rank-title-en">Sergeant</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_OR5_CPL.svg" alt="空军CPL" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">下士 CPL</span>
+                                            <span class="rank-title-en">Corporal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>职权：</strong>地勤基础操作小组负责人
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+<!-- 分组：初级士兵 & 兵员 OR-4 ~ OR-1 -->
+                    <tr class="group-header-row" style="background: rgba(190, 18, 60, 0.08); border-top: 2px solid var(--accent-red);">
+                        <td colspan="4" style="padding:8px 12px;">
+                            <span style="color:var(--accent-red);font-weight:bold;font-size:12px;text-transform:uppercase;">🪖 初级士兵层级 OR-4 / OR-3 / OR-2 / OR-1</span>
+                            <span style="color:#475569;font-size:11px;margin-left:10px;font-weight:600;">基层战斗与保障兵员</span>
+                        </td>
+                    </tr>
+                    <!-- OR-4 (PLA 下士 - ADF 陆军 LCPL / 海空军空缺) -->
+                    <tr>
+                        <td class="td-nato">
+                            <span class="nato-code">OR-4</span>
+                            <div style="font-size: 9px; color: #dc2626; margin-top: 3px; line-height: 1.1;">澳海空军无此衔</div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0702-CPL.png" alt="下士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">下士</span>
+                                            <span class="rank-title-en">Corporal</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./Australian_Army_LCPL.svg" alt="LCPL" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">代理下士 LCPL</span>
+                                            <span class="rank-title-en">Lance Corporal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>差异：</strong>PLA下士为初级士官门槛；澳LCPL为兵向士官过渡衔
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0702-CPL.png" alt="海军下士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军下士</span>
+                                            <span class="rank-title-en">Corporal</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-dual"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">OR-4空缺（LS直跨AB）</span>
+                                            <span class="rank-title-en">No Equivalent Rank</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>说明：</strong>澳海军LS(OR-5)下一级直接为AB(OR-3)，无OR-4阶元
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0702-CPL.png" alt="空军下士" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军下士</span>
+                                            <span class="rank-title-en">Corporal</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box" style="opacity:0.4;">
+                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">OR-4空缺（CPL直跨LAC）</span>
+                                            <span class="rank-title-en">No Equivalent Rank</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>说明：</strong>澳空军CPL(OR-5)下一级直接为LAC(OR-3)，无OR-4阶元
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OR-3 (PLA 上等兵 - ADF PTE(P) / AB / LAC) -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OR-3</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0702-PFC.png" alt="上等兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">上等兵</span>
+                                            <span class="rank-title-en">Private First Class</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./AUS_ARM_PTEP.svg" alt="PTE(P)" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">熟练列兵 PTE(P)</span>
+                                            <span class="rank-title-en">Private Proficient</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>差异：</strong>PLA服役满1年硬性晋升上等兵；澳军以专业技能评估授予PTE(P)
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0702-PFC.png" alt="海军上等兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军上等兵</span>
+                                            <span class="rank-title-en">Seaman First Class</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./RAN_OR4_AB.svg" alt="AB肩章" onerror="this.remove();">
+                                            <img src="./RAN_Sleeve_AB.svg" alt="AB袖章" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">熟练水兵 AB</span>
+                                            <span class="rank-title-en">Able Seaman</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>完成初级岗前培训的熟练舰艇战位兵员
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0702-PFC.png" alt="空军上等兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军上等兵</span>
+                                            <span class="rank-title-en">Airman First Class</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_E_3(OR3)_LAC_rank_ins.svg" alt="LAC" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">资深航空兵 LAC</span>
+                                            <span class="rank-title-en">Leading Aircraft(wo)man</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>通过专业技能考核的空军熟练保障人员
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OR-2 / OR-1 (PLA 列兵 - ADF PTE / SMN / AC) -->
+                    <tr>
+                        <td class="td-nato"><span class="nato-code">OR-2 / OR-1</span></td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAGF-0701-PVT.png" alt="列兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 陆军</span>
+                                            <span class="rank-title-cn">列兵</span>
+                                            <span class="rank-title-en">Private</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./AUS_ARM_PTE.svg" alt="PTE新兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 陆军</span>
+                                            <span class="rank-title-cn">普通列兵 PTE</span>
+                                            <span class="rank-title-en">Private</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>入伍基础训练及见习战斗兵员
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./PLANF-0701-PVT.png" alt="海军列兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 海军</span>
+                                            <span class="rank-title-cn">海军列兵</span>
+                                            <span class="rank-title-en">Seaman Recruit</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-dual">
+                                            <img src="./Royal_Australian_Navy_OR-3.svg" alt="SMN水兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 海军</span>
+                                            <span class="rank-title-cn">普通水兵 SMN</span>
+                                            <span class="rank-title-en">Seaman</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>舰艇新训与入役初始见习水兵
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rank-card">
+                                <div class="country-pair-row">
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./PLAAF-0701-PVT.png" alt="空军列兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-pla">PLA 空军</span>
+                                            <span class="rank-title-cn">空军列兵</span>
+                                            <span class="rank-title-en">Airman Basic</span>
+                                        </div>
+                                    </div>
+                                    <div class="country-box">
+                                        <div class="insignia-img-holder-200h">
+                                            <img src="./RAAF_E_2(OR2)_AC_rank_ins.svg" alt="AC航空兵新兵" onerror="this.remove();">
+                                        </div>
+                                        <div class="rank-meta">
+                                            <span class="badge-country badge-adf">ADF 空军</span>
+                                            <span class="rank-title-cn">航空兵新兵 AC</span>
+                                            <span class="rank-title-en">Aircraft(wo)man</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="command-bar">
+                                    <strong>定位：</strong>空军基础新训与地勤初级保障人员
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- 底部说明卡片 -->
+        <div class="footer-card">
+            <div>
+                本表北约OF/OR对标规则：解放军大校设为OF-5+超阶校官；澳三军总军士长为独立任命岗位无北约编码；士官序列澳设置两级准尉，我军无准尉体系，采用三级军士长分层；澳LCPL/AB/LAC为全域过渡军衔，我军无对应层级；所有编制人数、指挥岗位为公开和平时期标准参考。
+            </div>
+        </div>
+    </div>
+    <!-- 署名与免责声明 -->
+    <div style="
+                margin-top: 10px; 
+                padding-top: 8px; 
+                border-top: 1px solid rgba(255, 255, 255, 0.08); 
+                font-size: 9.5px; 
+                color: var(--accent-gold); 
+                font-family: monospace;
+                letter-spacing: 0.3px;
+            ">
+        🔒 For Internal use and reference only, based on public available information, made by
+        Yunjie
+        Liu. Last updated August 2026.
+    </div>
+    </div>
+
+    </div>
+
+</body>
+
+</html>
