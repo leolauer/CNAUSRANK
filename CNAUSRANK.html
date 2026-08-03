@@ -9,21 +9,24 @@
         @import url('https://unpkg.com/win95.css/dist/win95.css'); 
         
         @font-face {
-            font-family: 'Pixel-MSSansSerif';
-            src: url('https://cdn.jsdelivr.net/gh/johndpope/ms-sans-serif-font/MS-Sans-Serif.woff2') format('woff2');
-            font-weight: normal;
-            font-style: normal;
+            font-family: 'W95FA';
+            src: url('./CNAUSRank/w95f.woff2') format('woff2');
             font-display: swap;
         }
 
-@font-face {
+        @font-face {
             font-family: 'IBM-VGA-8x16';
             src: url('./CNAUSRank/dos-mcga-8x16.otf') format('opentype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
-
+        
+        @font-face {
+            font-family: 'PixelChinese';
+            src: url('https://cdn.jsdelivr.net/npm/zpix-pixel-font@1.1.8/zpix.woff2') format('woff2');
+            font-display: swap;
+        }
         :root {
             --win95-bg: #c0c0c0;
             --win95-light: #ffffff;
@@ -53,7 +56,7 @@
         }
 
         body {
-            font-family: "Pixel-MSSansSerif", "MS Sans Serif", "Microsoft Sans Serif", sans-serif;
+            font-family: "W95FA", "MS Sans Serif", "Microsoft Sans Serif", sans-serif;
             -webkit-font-smoothing: none;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: pixelated;
@@ -141,7 +144,6 @@
             border-bottom: 5px solid var(--win95-light);
             position: relative;
             overflow: auto;
-            /* 删除display:flex */
 
             /* CRT 扫描线 */
             background-image:
@@ -162,7 +164,7 @@
             border-radius:2px;
         }
 
-.dos-terminal-text {
+        .dos-terminal-text {
             font-family: 'IBM-VGA-8x16', monospace;
             font-size: 13px; 
             line-height: 1.0;
@@ -177,13 +179,13 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-.screen-energystar {
+        .screen-energystar {
             position: absolute;
             top: 14px;
             right: 25px;
-            width: 210px; /* 💡 放大到你红框差不多的大尺寸 */
+            width: 210px;
             height: auto;
-            image-rendering: pixelated; /* 保证像素风放大时不糊、保持复古颗粒感 */
+            image-rendering: pixelated;
             opacity: 0.9;
             z-index: 10;
             pointer-events: none;
@@ -381,7 +383,7 @@
             font-size: 11px;
             color: #555555;
             font-weight: bold;
-            font-family: 'Pixel-MSSansSerif', monospace;
+            font-family: 'W95FA', "MS Sans Serif", sans-serif;
         }
 
         .rank-table-wrapper {
@@ -411,7 +413,7 @@
             padding: 0.5rem 0.4rem;
             text-transform: uppercase;
             font-weight: bold;
-            font-family: 'Pixel-MSSansSerif', monospace;
+            font-family: 'W95FA', "MS Sans Serif", sans-serif;
             border-top: 2px solid var(--win95-light);
             border-left: 2px solid var(--win95-light);
             border-right: 2px solid var(--win95-shadow-dark);
@@ -449,6 +451,7 @@
             background: transparent;
         }
 
+        /* 解决 Courier 回退的核心改动部分 */
         tr.group-header-row td {
             padding: 6px 10px !important;
             text-align: left !important;
@@ -458,13 +461,14 @@
             border-left: 2px solid var(--win95-shadow-dark);
             border-right: 2px solid var(--win95-light);
             border-bottom: 2px solid var(--win95-light);
-            font-family: 'Pixel-MSSansSerif', monospace !important;
+            font-family: 'W95FA', "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
             font-size: 12px !important;
             font-weight: bold !important;
             letter-spacing: 0.5px !important;
         }
 
         tr.group-header-row td * {
+            font-family: 'W95FA', "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
             font-size: 12px !important;
             color: #ffffff !important;
         }
@@ -620,7 +624,7 @@
             color: #ffffff;
             font-weight: bold;
             font-size: 11px;
-            font-family: "Pixel-MSSansSerif", sans-serif;
+            font-family: "W95FA", sans-serif;
             display: flex;
             align-items: center;
             gap: 4px;
@@ -653,7 +657,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: "Pixel-MSSansSerif", sans-serif;
+            font-family: "W95FA", sans-serif;
             font-size: 9px;
             font-weight: bold;
             color: #000000;
@@ -676,7 +680,7 @@
             padding: 2px 6px;
             display: flex;
             gap: 12px;
-            font-family: "Pixel-MSSansSerif", sans-serif;
+            font-family: "W95FA", sans-serif;
             font-size: 11px;
             color: #000000;
             border-bottom: 1px solid var(--win95-shadow-med);
@@ -706,7 +710,7 @@
             border-left: 3px solid var(--win95-light);
             border-right: 3px solid var(--win95-shadow-dark);
             border-bottom: 3px solid var(--win95-shadow-dark);
-            font-family: "Pixel-MSSansSerif", monospace;
+            font-family: "W95FA", "MS Sans Serif", sans-serif;
             font-size: 11px;
             color: #000000;
             display: flex;
@@ -885,9 +889,6 @@ Copyright (C) 1984-95, Award Software, Inc.
 PENTIUM-CPU at 133MHz
 Memory Test : <span class="dos-ok">65536K OK</span>
 
-Award Plug and Play BIOS Extension v1.0A
-Initialize W95-PCI Bus Services... DONE
-
 Starting MS-DOS...
 
 C:\DOS\HIMEM.SYS loaded.
@@ -896,13 +897,7 @@ C:\DOS\EMM386.EXE Driver installed.
 
 MS-DOS Version 6.22
 (C)Copyright Microsoft Corp 1981-1994.
-
-C:\MILITARY\RANKS&gt; RANK_MATRIX.EXE /ALL_BRANCHES
-Loading Military Hierarchy Database <span class="dos-ok">[OK]</span>
-
-═════════════════════════════════════════════════════════════════════════════════════════════════════════
- [SYSTEM] PLA - ADF MILITARY RANK COMPARISON
-─────────────────────────────────────────────────────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════════════════
  ██████╗ ██╗      █████╗       █████╗ ██████╗ ███████╗
  ██╔══██╗██║     ██╔══██╗     ██╔══██╗██╔══██╗██╔════╝
  ██████╔╝██║     ███████║ ██╗ ███████║██║  ██║█████╗
@@ -925,18 +920,15 @@ Loading Military Hierarchy Database <span class="dos-ok">[OK]</span>
  ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝
 
  (C) Yunjie Liu, last update Aug '26
-─────────────────────────────────────────────────────────────────────────────────────────────────────────
-═════════════════════════════════════════════════════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════════════════
 
 Executing Vector Analysis...
 
 C:\MILITARY\RANKS&gt; <span class="blink">_</span>
 </pre>
-</div>
                 </div>
 
                 <div class="monitor-controls">
-                    <div class="monitor-brand">NEC MultiSync 4FGe / COLOUR CRT DISPLAY</div>
                     <div class="monitor-buttons">
                         <div class="monitor-btn"></div>
                         <div class="monitor-btn"></div>
@@ -994,6 +986,7 @@ C:\MILITARY\RANKS&gt; <span class="blink">_</span>
                 </div>
             </div>
         </div>
+    </div>
 
         <!-- ================================================================= -->
         <!-- 1. 军官层级 (OFFICERS) -->
@@ -1012,7 +1005,7 @@ C:\MILITARY\RANKS&gt; <span class="blink">_</span>
             <div class="win95-title-bar">
                 <div class="win95-title-text">
                     <span class="win95-title-icon">🗎</span>
-                    <span>PLA_ADF_Rank_Matrix.txt - Notepad</span>
+                    <span>PLA_ADF.txt - Notepad</span>
                 </div>
                 <div class="win95-title-controls">
                     <button class="win95-btn" title="Minimize">_</button>
