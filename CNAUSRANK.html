@@ -3,10 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- 强制固定宽度为 1200px，允许手机端自动按桌面比例等比缩小渲染 -->
-    <meta name="viewport" content="width=1200, initial-scale=0.3, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>中澳两军军衔对照表 - Yunjie Liu</title>
-    <style>
+<style>
         :root {
             /* 纯中性灰阶 DOS 配色 */
             --bg-color: #0a0a0a;        /* 纯黑背景 */
@@ -37,11 +36,8 @@
             margin: 0;
             padding: 1.5rem 1rem;
             line-height: 1.5;
-            /* 锁定 1200px 宽，拒绝移动端压缩折行 */
-            min-width: 1200px !important;
-            width: 1200px !important;
-            margin: 0 auto;
-            overflow-x: auto !important;
+            width: 100%;
+            overflow-x: hidden;
             font-size: 14px;
         }
 
@@ -54,8 +50,8 @@
         }
 
         .container {
-            width: 1200px !important;
-            max-width: 1200px !important;
+            width: 100%;
+            max-width: 98vw;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -64,7 +60,6 @@
 
         /* 头部 DOS ASCII 框 */
         .header-card {
-            width: 100%;
             font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
             white-space: pre;
             line-height: 1.25;
@@ -75,7 +70,6 @@
             border-radius: 4px;
             font-size: 14px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-            margin-bottom: 1.25rem;
         }
 
         /* 分类大标题栏 */
@@ -158,7 +152,7 @@
         /* 第一列（NATO 列）与高亮标签 */
         table.rank-table th:first-child,
         table.rank-table td.td-nato {
-            width: 65px !important;
+            width: 5.5% !important;
             vertical-align: middle;
             text-align: center;
             padding: 0.5rem 0.1rem;
@@ -179,7 +173,7 @@
         /* 普通单元格 */
         table.rank-table th:not(:first-child),
         table.rank-table td:not(.td-nato) {
-            width: 375px !important;
+            width: 31.5% !important;
             padding: 0.75rem 0.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             vertical-align: top;
@@ -189,7 +183,7 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
-        /* DOS 分组隔断行 */
+        /* DOS 分组隔断行全局重写 */
         tr.group-header-row {
             background: var(--box-bg) !important;
             border-top: 1px solid var(--box-border) !important;
@@ -233,7 +227,7 @@
             align-items: stretch;
         }
 
-        /* 对比框 */
+        /* 干净平整的对比框 */
         .country-box {
             flex: 1;
             min-width: 0;
@@ -247,7 +241,7 @@
             text-align: center;
         }
 
-        /* 肩章容器：带四角白色小准星角标 */
+/* 肩章容器：相对定位，不压缩空间 */
         [class*="insignia-img-holder"] {
             width: 100%;
             max-width: 100%;
@@ -262,39 +256,9 @@
             background: transparent;
         }
 
-        /* 准星角标：上角 */
-        [class*="insignia-img-holder"]::before {
-            content: "";
-            position: absolute;
-            top: 2px;
-            left: 4px;
-            right: 4px;
-            height: 6px;
-            background: 
-                linear-gradient(to right, #ffffff 6px, transparent 6px) top left / 6px 1.5px no-repeat,
-                linear-gradient(to bottom, #ffffff 6px, transparent 6px) top left / 1.5px 6px no-repeat,
-                linear-gradient(to left, #ffffff 6px, transparent 6px) top right / 6px 1.5px no-repeat,
-                linear-gradient(to bottom, #ffffff 6px, transparent 6px) top right / 1.5px 6px no-repeat;
-            pointer-events: none;
-        }
 
-        /* 准星角标：下角 */
-        [class*="insignia-img-holder"]::after {
-            content: "";
-            position: absolute;
-            bottom: 2px;
-            left: 4px;
-            right: 4px;
-            height: 6px;
-            background: 
-                linear-gradient(to right, #ffffff 6px, transparent 6px) bottom left / 6px 1.5px no-repeat,
-                linear-gradient(to top, #ffffff 6px, transparent 6px) bottom left / 1.5px 6px no-repeat,
-                linear-gradient(to left, #ffffff 6px, transparent 6px) bottom right / 6px 1.5px no-repeat,
-                linear-gradient(to top, #ffffff 6px, transparent 6px) bottom right / 1.5px 6px no-repeat;
-            pointer-events: none;
-        }
 
-        /* 肩章图片：高强度光辉外发光 + 强力立体悬浮阴影 */
+/* 肩章图片：高强度光辉外发光 + 强力立体悬浮阴影 */
         [class*="insignia-img-holder"] img {
             max-height: 100%;
             max-width: 100%;
@@ -302,8 +266,11 @@
             height: auto;
             object-fit: contain;
             filter: 
+                /* 1. 内层强效紧贴白光（清亮轮廓线） */
                 drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) 
+                /* 2. 外层扩散柔和灰白光晕（拉大光芒范围） */
                 drop-shadow(0px 0px 8px rgba(229, 229, 229, 0.5)) 
+                /* 3. 重核加深下落暗影（大幅拉开立体间距） */
                 drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.98));
         }
 
@@ -383,7 +350,7 @@
             @page { size: A3 landscape; margin: 5mm; }
             body, .container { background-color: #0a0a0a !important; }
         }
-    </style>
+</style>
 </head>
 
 <!-- DOS ASCII 字符 UI 头部卡片（纯净上下横线版） -->
