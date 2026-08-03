@@ -350,6 +350,62 @@
             @page { size: A3 landscape; margin: 5mm; }
             body, .container { background-color: #0a0a0a !important; }
         }
+        /* ================= 移动端响应式适配 (手机屏 < 768px) ================= */
+        @media screen and max-width: 768px {
+            body {
+                padding: 0.5rem 0.25rem;
+            }
+
+            /* 1. 放开表格布局，允许横向滚动（防止强行挤压变形） */
+            table.rank-table {
+                table-layout: auto !important;
+                min-width: 680px; /* 保证表格在手机上能平滑横向滑看 */
+            }
+
+            /* 2. 第一列 NATO 列在手机上给足最小宽度 */
+            table.rank-table th:first-child,
+            table.rank-table td.td-nato {
+                width: 48px !important;
+                min-width: 48px !important;
+                padding: 0.2rem !important;
+            }
+
+            /* 3. 普通单元格重定义宽度 */
+            table.rank-table th:not(:first-child),
+            table.rank-table td:not(.td-nato) {
+                width: auto !important;
+                padding: 0.4rem 0.25rem !important;
+            }
+
+            /* 4. 左右对比框在超窄屏下微调 */
+            .country-pair-row {
+                gap: 0.25rem;
+            }
+
+            .country-box {
+                padding: 0.4rem 0.2rem;
+            }
+
+            /* 5. 动态缩减肩章高度，防止手机端卡片被垂直拉爆 */
+            [class*="insignia-img-holder"] {
+                height: 4.2rem !important; /* 从 6.5rem 适度缩减至手机合适高度 */
+                margin: 0.1rem auto 0.25rem auto;
+            }
+
+            /* 6. 字体适度微调，防止换行错位 */
+            .rank-title-cn {
+                font-size: 12px !important;
+            }
+
+            .rank-title-en {
+                font-size: 10px !important;
+            }
+
+            .badge-country {
+                font-size: 9px !important;
+                padding: 0 3px;
+            }
+        }
 </style>
 </head>
 
