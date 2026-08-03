@@ -5,20 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>中澳两军军衔对照表 - Yunjie Liu</title>
-<style>
+    <style>
         :root {
-            /* 纯中性灰阶 DOS 配色 */
-            --bg-color: #0a0a0a;        /* 纯黑背景 */
-            --box-bg: #0a0a0a;          /* 卡片背景 */
-            --card-inner-bg: #0a0a0a;   /* 内部单元格背景 */
-            --box-border: #333333;      /* 灰色边框 */
+            /* ========== Win95 / 扫雷 黄金 3D 复古调色盘 ========== */
+            --win95-bg: #c0c0c0;            /* 经典 Win95 灰 */
+            --win95-light: #ffffff;         /* 3D 高光边（左/上） */
+            --win95-shadow-dark: #000000;   /* 3D 极深阴影（右下） */
+            --win95-shadow-med: #808080;    /* 3D 浅灰色过渡阴影 */
+            
+            /* 扫雷灰卡片内部背景 */
+            --card-inner-bg: #c0c0c0;       /* 统一改为经典扫雷灰 */
+            --card-inner-border: #808080;   
 
-            /* 文本层次 */
-            --text-main: #e5e5e5;       /* 主标题：亮灰白 */
-            --text-sub: #737373;        /* 副标题/中文：中灰 */
-            --text-muted: #a3a3a3;      /* 次要/英文：暗灰 */
+            /* 高对比度复古文本（适配扫雷灰底色） */
+            --text-main: #000000;          /* 卡片主文字：高对比纯黑 */
+            --text-yellow: #854d0e;        /* 扫雷灰底上的深金黄/棕黄 */
+            --text-green: #006600;         /* 扫雷灰底上的深绿 */
+            --text-cyan: #0284c7;          /* 战术深蓝 */
+            --text-dark: #000000;          /* 标准黑字 */
 
-            --accent-main: #d4d4d4;
+            /* 强调与标题栏配色 */
+            --win95-blue: #000080;         /* Win95 经典激活标题栏海军蓝 */
+            --win95-blue-light: #1084d0;   /* 标题栏渐变蓝 */
+            --accent-gold: #b45309;        /* 军用金棕 */
         }
 
         * {
@@ -30,21 +39,39 @@
         }
 
         body {
-            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            font-family: "MS Sans Serif", "Helvetica", sans-serif;
+            background-color: var(--win95-bg);
+            background-image: url("./CNAUSRank/Carved Stone.bmp");
+            background-repeat: repeat;
+            color: var(--text-dark);
             margin: 0;
-            padding: 1.5rem 1rem;
+            padding: 2rem 1rem;
             line-height: 1.5;
             width: 100%;
             overflow-x: hidden;
             font-size: 14px;
         }
 
+        /* Win95 标准 3D 复古滚动条 */
+        ::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0e0e0;
+            border: 1px solid var(--win95-shadow-med);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--win95-bg);
+            border-top: 2px solid var(--win95-light);
+            border-left: 2px solid var(--win95-light);
+            border-right: 2px solid var(--win95-shadow-dark);
+            border-bottom: 2px solid var(--win95-shadow-dark);
+        }
+
         .blink {
             animation: dos-blink 0.8s steps(2, start) infinite;
         }
-
         @keyframes dos-blink {
             to { visibility: hidden; }
         }
@@ -58,39 +85,247 @@
             align-items: center;
         }
 
-        /* 头部 DOS ASCII 框 */
+        /* ===================== 90年代加厚重型 4:3 CRT 外壳与外设 ===================== */
+        .ascii-monitor-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 2.5rem;
+            width: 100%;
+        }
+
+        /* 外壳：超厚直角 3D 塑料外框 */
+        .ascii-monitor-bezel {
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 4 / 3;
+            background: #d4cebe;
+            padding: 38px 38px 56px 38px;
+            border-radius: 0;
+            border-top: 4px solid var(--win95-light);
+            border-left: 4px solid var(--win95-light);
+            border-right: 4px solid var(--win95-shadow-dark);
+            border-bottom: 4px solid var(--win95-shadow-dark);
+            box-shadow: 
+                inset -4px -4px 0px var(--win95-shadow-med),
+                inset 4px 4px 0px #eae6df,
+                0 15px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 屏幕内框：内凹沉降黑框 */
+        .ascii-monitor-screen {
+            flex: 1;
+            background: #000000;
+            padding: 16px;
+            border-radius: 0;
+            border-top: 5px solid var(--win95-shadow-dark);
+            border-left: 5px solid var(--win95-shadow-dark);
+            border-right: 5px solid var(--win95-light);
+            border-bottom: 5px solid var(--win95-light);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.95);
+            position: relative;
+            overflow: auto;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
         .header-card {
             font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
             white-space: pre;
-            line-height: 1.25;
-            background: var(--box-bg);
-            color: var(--text-main);
-            border: 1px solid var(--box-border);
-            padding: 14px;
-            border-radius: 4px;
-            font-size: 14px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            line-height: 1.2;
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            padding: 0;
+            font-size: 13px;
+            margin: 0;
+            text-shadow: 0 0 2px rgba(255, 255, 255, 0.7);
+            width: 100%;
         }
 
-        /* 分类大标题栏 */
+        .monitor-controls {
+            position: absolute;
+            bottom: 12px;
+            left: 38px;
+            right: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .monitor-brand {
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            font-weight: bold;
+            color: #534f44;
+            letter-spacing: 1.5px;
+        }
+
+        .monitor-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .monitor-btn {
+            width: 14px;
+            height: 10px;
+            background: #d8d3c5;
+            border-top: 2px solid var(--win95-light);
+            border-left: 2px solid var(--win95-light);
+            border-right: 2px solid var(--win95-shadow-dark);
+            border-bottom: 2px solid var(--win95-shadow-dark);
+            cursor: pointer;
+        }
+        .monitor-btn:active {
+            border-top: 2px solid var(--win95-shadow-dark);
+            border-left: 2px solid var(--win95-shadow-dark);
+            border-right: 2px solid var(--win95-light);
+            border-bottom: 2px solid var(--win95-light);
+        }
+
+        .power-led {
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border: 1px solid #00aa00;
+            box-shadow: 0 0 8px #00ff00;
+        }
+
+        .ascii-monitor-stand {
+            width: 240px;
+            height: 20px;
+            background: #c8c3b5;
+            border: 2px solid #888375;
+            border-top: none;
+            clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .ascii-monitor-base {
+            width: 320px;
+            height: 12px;
+            background: #b8b3a5;
+            border: 2px solid #787365;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            margin-top: -1px;
+        }
+
+        /* 桌面键鼠套件 */
+        .desk-peripherals {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 18px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .retro-keyboard {
+            width: 520px;
+            height: 65px;
+            background: #c8c3b5;
+            border-top: 3px solid var(--win95-light);
+            border-left: 3px solid var(--win95-light);
+            border-right: 3px solid var(--win95-shadow-dark);
+            border-bottom: 3px solid var(--win95-shadow-dark);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .key-row {
+            display: flex;
+            gap: 3px;
+            height: 100%;
+        }
+
+        .key {
+            flex: 1;
+            background: #e8e3d5;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #888888;
+            border-bottom: 2px solid #888888;
+            cursor: pointer;
+            transition: all 0.05s ease;
+        }
+        .key:active {
+            border-top: 2px solid #888888;
+            border-left: 2px solid #888888;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            transform: translate(1px, 1px);
+        }
+
+        .key.space { flex: 6; }
+        .key.wide { flex: 2; }
+
+        .retro-mouse {
+            width: 55px;
+            height: 80px;
+            background: #d8d3c5;
+            border-top: 3px solid var(--win95-light);
+            border-left: 3px solid var(--win95-light);
+            border-right: 3px solid var(--win95-shadow-dark);
+            border-bottom: 3px solid var(--win95-shadow-dark);
+            border-radius: 4px 4px 12px 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mouse-buttons {
+            display: flex;
+            height: 30px;
+            border-bottom: 2px solid var(--win95-shadow-med);
+        }
+
+        .mouse-btn-left, .mouse-btn-right {
+            flex: 1;
+            border-top: 1px solid var(--win95-light);
+            border-left: 1px solid var(--win95-light);
+            border-right: 1px solid var(--win95-shadow-med);
+            border-bottom: 1px solid var(--win95-shadow-med);
+            cursor: pointer;
+        }
+        .mouse-btn-left:active, .mouse-btn-right:active {
+            border-top: 1px solid var(--win95-shadow-med);
+            border-left: 1px solid var(--win95-shadow-med);
+            border-right: 1px solid var(--win95-light);
+            border-bottom: 1px solid var(--win95-light);
+            background: #c8c3b5;
+        }
+
+        /* ===================== Win95 扫雷 3D 交互面板 ===================== */
         .category-header {
             width: 100%;
-            background: var(--box-bg);
-            border: 1px solid var(--box-border);
-            border-left: 5px solid var(--accent-main);
+            background: var(--win95-bg);
+            border-top: 3px solid var(--win95-light);
+            border-left: 3px solid var(--win95-light);
+            border-right: 3px solid var(--win95-shadow-dark);
+            border-bottom: 3px solid var(--win95-shadow-dark);
             padding: 0.6rem 1rem;
-            margin-top: 1rem;
+            margin-top: 1.2rem;
             margin-bottom: 0.8rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 4px;
         }
 
         .category-title {
             font-size: 15px;
             font-weight: bold;
-            color: var(--text-main);
+            color: var(--text-dark);
             letter-spacing: 0.5px;
             display: flex;
             align-items: center;
@@ -98,120 +333,139 @@
         }
 
         .category-subtitle {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: normal;
+            font-size: 13px;
+            color: var(--win95-blue);
+            font-weight: bold;
         }
 
         .category-tag {
-            font-size: 14px;
-            color: var(--text-sub);
+            font-size: 13px;
+            color: #555555;
             font-weight: bold;
             font-family: 'Courier New', Courier, monospace;
         }
 
-        /* 表格核心容器与结构 */
         .rank-table-wrapper {
             width: 100%;
             overflow-x: auto;
             margin-bottom: 1.5rem;
-            background: var(--box-bg);
-            border: 1px solid var(--box-border);
-            border-radius: 4px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            background: var(--win95-bg);
+            border-top: 3px solid var(--win95-light);
+            border-left: 3px solid var(--win95-light);
+            border-right: 3px solid var(--win95-shadow-dark);
+            border-bottom: 3px solid var(--win95-shadow-dark);
+            padding: 4px;
         }
 
         table.rank-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 4px;
             text-align: left;
             font-size: 14px;
             table-layout: fixed;
         }
 
-        /* 表头 */
         table.rank-table th {
-            background: var(--card-inner-bg);
-            color: var(--text-main);
-            padding: 0.75rem 0.5rem;
-            border-bottom: 1px solid var(--box-border);
+            background: var(--win95-bg);
+            color: var(--text-dark);
+            padding: 0.6rem 0.5rem;
             text-transform: uppercase;
             font-weight: bold;
-            font-size: 14px;
             font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
+            border-top: 2px solid var(--win95-light);
+            border-left: 2px solid var(--win95-light);
+            border-right: 2px solid var(--win95-shadow-dark);
+            border-bottom: 2px solid var(--win95-shadow-dark);
         }
 
-        table.rank-table th.th-army,
-        table.rank-table th.th-navy,
-        table.rank-table th.th-air,
-        table.rank-table th.th-nato {
-            border-top: 3px solid var(--box-border) !important;
-            color: var(--text-main) !important;
-        }
-
-        /* 第一列（NATO 列）与高亮标签 */
+        /* 1:4:4:4 比例控制 —— 第一列：NATO 北约代码 (7%) */
         table.rank-table th:first-child,
         table.rank-table td.td-nato {
-            width: 5.5% !important;
+            width: 7% !important;
             vertical-align: middle;
             text-align: center;
             padding: 0.5rem 0.1rem;
-            background: var(--card-inner-bg) !important;
-            border-bottom: 1px solid var(--box-border) !important;
+            background: var(--win95-bg) !important;
+            border-top: 2px solid var(--win95-shadow-dark);
+            border-left: 2px solid var(--win95-shadow-dark);
+            border-right: 2px solid var(--win95-light);
+            border-bottom: 2px solid var(--win95-light);
         }
 
         .nato-code {
             font-size: 13px;
-            color: #000000 !important;
+            color: var(--win95-blue) !important;
             background: #ffffff !important;
+            border: 1px solid var(--win95-shadow-dark);
             padding: 0.15rem 0.4rem;
             font-weight: bold;
-            border-radius: 2px;
             display: inline-block;
         }
 
-        /* 普通单元格 */
+        /* 1:4:4:4 比例控制 —— 后三列：陆/海/空军均等列 (各 31%) */
         table.rank-table th:not(:first-child),
         table.rank-table td:not(.td-nato) {
-            width: 31.5% !important;
-            padding: 0.75rem 0.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            width: 31% !important;
+            padding: 0.4rem;
             vertical-align: top;
+            background: transparent;
         }
 
-        table.rank-table tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        /* DOS 分组隔断行全局重写 */
-        tr.group-header-row {
-            background: var(--box-bg) !important;
-            border-top: 1px solid var(--box-border) !important;
-            border-bottom: 1px solid var(--box-border) !important;
-        }
-
+        /* 扫雷分组标题栏：深蓝凹槽 */
         tr.group-header-row td {
-            padding: 8px 16px !important;
+            padding: 8px 12px !important;
             text-align: left !important;
-            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace !important;
+            background: var(--win95-blue) !important;
+            color: #ffffff !important;
+            border-top: 2px solid var(--win95-shadow-dark);
+            border-left: 2px solid var(--win95-shadow-dark);
+            border-right: 2px solid var(--win95-light);
+            border-bottom: 2px solid var(--win95-light);
+            font-family: 'Courier New', Courier, monospace !important;
         }
 
-        tr.group-header-row td span:first-child {
-            color: var(--text-main) !important;
-            font-weight: bold !important;
-            font-size: 15px !important;
-            letter-spacing: 0.5px !important;
-            text-transform: uppercase !important;
+        /* ===================== 扫雷方块 (Minesweeper Tile) 3D 灰底卡片 ===================== */
+        .country-box {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--card-inner-bg); /* 扫雷经典灰底 `#C0C0C0` */
+            padding: 0.6rem 0.4rem;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            
+            /* 1. 未点击状态：标准 3D 凸起扫雷方块 */
+            border-top: 3px solid var(--win95-light);
+            border-left: 3px solid var(--win95-light);
+            border-right: 3px solid var(--win95-shadow-dark);
+            border-bottom: 3px solid var(--win95-shadow-dark);
+            box-shadow: inset -1px -1px 0px var(--win95-shadow-med);
+            transition: all 0.08s ease-in-out;
         }
 
-        tr.group-header-row td span:last-child {
-            color: var(--text-sub) !important;
-            font-size: 14px !important;
-            margin-left: 10px !important;
-            font-weight: normal !important;
+        /* 2. Hover 状态：亮灰方块 */
+        .country-box:hover {
+            background: #d4d4d4;
+            border-top: 3px solid #ffffff;
+            border-left: 3px solid #ffffff;
+            border-right: 3px solid #444444;
+            border-bottom: 3px solid #444444;
         }
 
-        /* 对照卡片与图片容器 */
+        /* 3. 按下/踩雷状态：方块完全下塌/凹陷 */
+        .country-box:active {
+            border-top: 3px solid var(--win95-shadow-dark);
+            border-left: 3px solid var(--win95-shadow-dark);
+            border-right: 3px solid var(--win95-light);
+            border-bottom: 3px solid var(--win95-light);
+            box-shadow: inset 1px 1px 0px var(--win95-shadow-med);
+            transform: translate(1px, 1px);
+        }
+
         .rank-card {
             display: flex;
             flex-direction: column;
@@ -227,21 +481,7 @@
             align-items: stretch;
         }
 
-        /* 干净平整的对比框 */
-        .country-box {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background: var(--card-inner-bg);
-            padding: 0.6rem 0.4rem;
-            border: 1px solid var(--box-border);
-            border-radius: 4px;
-            text-align: center;
-        }
-
-/* 肩章容器：相对定位，不压缩空间 */
+        /* 肩章图片容器 */
         [class*="insignia-img-holder"] {
             width: 100%;
             max-width: 100%;
@@ -256,25 +496,14 @@
             background: transparent;
         }
 
-
-
-/* 肩章图片：高强度光辉外发光 + 强力立体悬浮阴影 */
         [class*="insignia-img-holder"] img {
             max-height: 100%;
             max-width: 100%;
             width: auto;
             height: auto;
             object-fit: contain;
-            filter: 
-                /* 1. 内层强效紧贴白光（清亮轮廓线） */
-                drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) 
-                /* 2. 外层扩散柔和灰白光晕（拉大光芒范围） */
-                drop-shadow(0px 0px 8px rgba(229, 229, 229, 0.5)) 
-                /* 3. 重核加深下落暗影（大幅拉开立体间距） */
-                drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.98));
         }
 
-        /* 文本元数据排版 */
         .rank-meta {
             display: flex;
             flex-direction: column;
@@ -287,17 +516,20 @@
             display: inline-block;
             font-size: 11px;
             font-weight: bold;
-            padding: 1px 5px;
-            border-radius: 2px;
+            padding: 1px 6px;
+            border: 1px solid var(--win95-shadow-dark);
             text-transform: uppercase;
-            margin-bottom: 0.1rem;
+            margin-bottom: 0.2rem;
         }
 
-        .badge-pla,
+        .badge-pla {
+            background: var(--win95-blue) !important;
+            color: #ffffff !important;
+        }
+
         .badge-adf {
-            background: rgba(255, 255, 255, 0.08) !important;
-            color: #94a3b8 !important;
-            border: 1px solid var(--box-border) !important;
+            background: #b45309 !important; /* 澳大利亚军用金棕 */
+            color: #ffffff !important;
         }
 
         .rank-title-cn {
@@ -305,72 +537,179 @@
             width: 100%;
             font-size: 14px;
             font-weight: bold;
-            color: var(--text-main);
+            color: #000000; /* 灰底上为纯黑 */
             line-height: 1.3;
         }
 
         .rank-title-en {
             display: block;
             width: 100%;
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: 12px;
+            color: var(--win95-blue); /* 灰底上为 Win95 海军蓝 */
+            font-weight: bold;
             line-height: 1.2;
         }
 
-        /* 底部指挥级别栏与 Footer */
+        /* 职责说明框：Win95 灰底沉降凹槽 */
         .command-bar {
-            background: var(--card-inner-bg);
-            border: 1px solid var(--box-border);
-            border-left: 3px solid var(--accent-main);
+            background: var(--win95-bg);
+            border-top: 2px solid var(--win95-shadow-dark);
+            border-left: 2px solid var(--win95-shadow-dark);
+            border-right: 2px solid var(--win95-light);
+            border-bottom: 2px solid var(--win95-light);
             padding: 0.5rem 0.6rem;
-            border-radius: 3px;
-            font-size: 14px;
-            color: var(--text-sub);
+            font-size: 13px;
+            color: #000000;
             line-height: 1.4;
             width: 100%;
+            text-align: left;
         }
 
         .command-bar strong {
-            color: var(--text-main);
+            color: var(--win95-blue);
         }
 
-        .footer-card {
+        /* 底部免责声明：状态栏/计数器风格 */
+        .footer-status-bar {
             width: 100%;
-            margin-top: 0.8rem;
-            padding: 0.8rem;
-            background: var(--box-bg);
-            border: 1px dashed var(--box-border);
-            border-radius: 4px;
-            text-align: center;
-            font-size: 14px;
-            color: var(--text-muted);
+            margin-top: 1.5rem;
+            padding: 8px 12px;
+            background: var(--win95-bg);
+            border-top: 2px solid var(--win95-shadow-med);
+            border-left: 2px solid var(--win95-shadow-med);
+            border-right: 2px solid var(--win95-light);
+            border-bottom: 2px solid var(--win95-light);
+            font-size: 11px;
+            color: var(--text-dark);
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         @media print {
-            @page { size: A3 landscape; margin: 5mm; }
-            body, .container { background-color: #0a0a0a !important; }
+            @page {
+                size: A3 landscape;
+                margin: 5mm;
+            }
+            body, .container {
+                background-color: #ffffff !important;
+            }
+            body {
+                background-image: none !important;
+            }
         }
-</style>
+    </style>
 </head>
 
-<!-- DOS ASCII 字符 UI 头部卡片（纯净上下横线版） -->
-<div class="header-card" style="font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace; white-space: pre; line-height: 1.3; background: #000000; color: #ffffff; border-top: 2px solid #ffffff; border-bottom: 2px solid #ffffff; border-left: none; border-right: none; padding: 16px 0; margin-bottom: 1.25rem;">
-═════════════════════════════════════════════════════════════════════════════════════════════════════════
- <span style="background: #ffffff; color: #000000; font-weight: bold;">[SYSTEM]</span> <span style="color: #ffffff; font-weight: bold;">PLA - ADF MILITARY RANK COMPARISON</span>
-─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-<div style="font-size: 16px; line-height: 1.45; font-weight: bold; letter-spacing: 0.5px;">
-  ██████╗ ██╗      █████╗       █████╗ ██████╗ ███████╗
-  ██╔══██╗██║     ██╔══██╗     ██╔══██╗██╔══██╗██╔════╝  <span style="color: #e5e5e5;">-- MADE BY YL --</span>
-  ██████╔╝██║     ███████║ <span style="color: #e5e5e5;">██╗</span> ███████║██║  ██║█████╗    <span style="color: #737373;">(C) Last Updated Aug 2026</span>
-  ██╔═══╝ ██║     ██╔══██║ <span style="color: #e5e5e5;">╚═╝</span> ██╔══██║██║  ██║██╔══╝
-  ██║     ███████╗██║  ██║     ██║  ██║██████╔╝██║
-  ╚═╝     ╚══════╝╚═╝  ╚═╝     ╚═╝  ╚═╝╚═════╝ ╚═╝
+
+<body>
+    <div class="container">
+
+        <!-- 直角 4:3 CRT显示器 + 外设套件 -->
+        <div class="ascii-monitor-wrap">
+            <!-- 显示器主体 (4:3) -->
+            <div class="ascii-monitor-bezel">
+                <div class="ascii-monitor-screen">
+<div class="header-card">
+<pre style="font-family: 'Courier New', monospace; margin: 0; padding: 0; line-height: 1.2;">
+═════════════════════════════════════════════════════════════════════════════════════════════════════════
+ [SYSTEM] PLA - ADF MILITARY RANK COMPARISON
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+</pre>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+<pre style="font-family: 'Courier New', monospace; font-size: 11px; line-height: 1.1; margin: 0; font-weight: bold;">
+ ██████╗ ██╗      █████╗       █████╗ ██████╗ ███████╗
+ ██╔══██╗██║     ██╔══██╗     ██╔══██╗██╔══██╗██╔════╝   -- MADE BY YL --
+ ██████╔╝██║     ███████║ ██╗ ███████║██║  ██║█████╗     (C) Last Updated Aug 2026
+ ██╔═══╝ ██║     ██╔══██║ ╚═╝ ██╔══██║██║  ██║██╔══╝
+ ██║     ███████╗██║  ██║     ██║  ██║██████╔╝██║
+ ╚═╝     ╚══════╝╚═╝  ╚═╝     ╚═╝  ╚═╝╚═════╝ ╚═╝
+</pre>
+<pre style="font-family: 'Courier New', monospace; font-size: 10px; line-height: 1.05; color: #38bdf8; margin: 0; font-weight: bold;">
+       __  |\
+   ,'`/  (,| \
+ ,'   |   |    \
+(     |----|____\
+ \   ,|_,  |   ./
+  (_/    `^|`~,/
+           `-^'
+             __
+             \/
+</pre>
 </div>
- [中澳两军军衔完整对照表] <span style="color: #737373;">PLA ↔ ADF NATO OF/OR 层级、肩章、编制、指挥权责对照</span>
+<pre style="font-family: 'Courier New', monospace; margin: 0; padding: 0; line-height: 1.2;">
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+ [中澳两军军衔完整对照表] PLA ↔ ADF NATO OF/OR 层级、肩章、编制、指挥权责对照
 ═════════════════════════════════════════════════════════════════════════════════════════════════════════
 C:\MILITARY\RANKS> <span class="blink">_</span>
+</pre>
 </div>
+                </div>
+
+                <!-- 控制按钮 + 90年代经典高阶品牌铭牌 -->
+                <div class="monitor-controls">
+                    <div class="monitor-brand">NEC MultiSync 4FGe / COLOUR CRT DISPLAY</div>
+                    <div class="monitor-buttons">
+                        <div class="monitor-btn"></div>
+                        <div class="monitor-btn"></div>
+                        <div class="power-led"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D 梯形底座 -->
+            <div class="ascii-monitor-stand"></div>
+            <div class="ascii-monitor-base"></div>
+
+            <!-- 桌面键盘和双键滚球鼠标 -->
+            <div class="desk-peripherals">
+                <div class="retro-keyboard">
+                    <div class="key-row">
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key wide"></div>
+                    </div>
+                    <div class="key-row">
+                        <div class="key wide"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key wide"></div>
+                    </div>
+                    <div class="key-row">
+                        <div class="key wide"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key space"></div>
+                        <div class="key"></div>
+                        <div class="key"></div>
+                        <div class="key wide"></div>
+                    </div>
+                </div>
+                <div class="retro-mouse">
+                    <div class="mouse-buttons">
+                        <div class="mouse-btn-left"></div>
+                        <div class="mouse-btn-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- ================================================================= -->
         <!-- 1. 军官层级 (OFFICERS) -->
@@ -393,15 +732,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                     </tr>
                 </thead>
                 <tbody>
-<!-- ------------------------------------------------------------- -->
-<!-- 分组 1: 将官层级 (FLAG / GENERAL OFFICERS) -->
-<!-- ------------------------------------------------------------- -->
-<tr class="group-header-row">
-    <td colspan="4">
-        <span> FLAG & GENERAL OFFICERS / 将官层级 (OF-7 ~ OF-9)</span>
-        <span>─ 战略与战役级指挥官 (Strategic & Operational Command)</span>
-    </td>
-</tr>
+                    <!-- ------------------------------------------------------------- -->
+                    <!-- 分组 1: 将官层级 (FLAG / GENERAL OFFICERS) -->
+                    <!-- ------------------------------------------------------------- -->
+                    <tr class="group-header-row">
+                        <td colspan="4">
+                            <span> FLAG & GENERAL OFFICERS / 将官层级 (OF-7 ~ OF-9)</span>
+                            <span>─ 战略与战役级指挥官 (Strategic & Operational Command)</span>
+                        </td>
+                    </tr>
                     <!-- 上将 OF-9 -->
                     <tr>
                         <td class="td-nato"><span class="nato-code">OF-9</span></td>
@@ -431,10 +770,12 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
+                                <div class="command-bar">
                                     <strong>Typical Appointment:</strong><br>
-                                    <span style="color:#fff; display:block; margin-top:2px;">PLA: Theatre Commander / Service Commander (Theatre Command Grade)</span>
-                                    <span style="color:#38bdf8; display:block; margin-top:2px;">ADF: Chief of the Defence Force if from Army Background</span>
+                                    <span style="color:#fff; display:block; margin-top:2px;">PLA: Theatre Commander /
+                                        Service Commander (Theatre Command Grade)</span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">ADF: Chief of the
+                                        Defence Force if from Army Background</span>
                                 </div>
                             </div>
                         </td>
@@ -466,15 +807,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Theatre Commander or Service Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Chief of the Defence Force (Navy Background)
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Theatre Commander or Service Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Chief of the Defence Force (Navy Background)
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -503,15 +844,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Theatre Commander or Service Commander (PLAAF)
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Chief of the Defence Force (Air Force Background)
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Theatre Commander or Service Commander (PLAAF)
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Chief of the Defence Force (Air Force Background)
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -523,7 +864,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0719-LTG.png" alt="PLA" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0719-LTG.png" alt="PLA"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -543,15 +885,16 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Deputy Theatre Commander, CMC Department Director, or Service Deputy Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Chief of Army, VCDF, CJOPS or other senior Defence leadership appointments
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Deputy Theatre Commander, CMC Department Director, or Service Deputy
+                                        Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Chief of Army, VCDF, CJOPS or other senior Defence leadership appointments
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -582,15 +925,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Deputy Commander, PLAN or Theatre Navy Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Chief of Navy, VCDF or other senior Defence leadership appointments
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Deputy Commander, PLAN or Theatre Navy Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Chief of Navy, VCDF or other senior Defence leadership appointments
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -598,7 +941,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0719-LTG.png" alt="PLAAF" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0719-LTG.png" alt="PLAAF"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -618,15 +962,16 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Theatre Air Force Commander or Deputy Commander, PLAAF
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Chief of Air Force, VCDF, CJOPS or other senior Defence leadership appointments
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Theatre Air Force Commander or Deputy Commander, PLAAF
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Chief of Air Force, VCDF, CJOPS or other senior Defence leadership
+                                        appointments
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -658,15 +1003,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Corps Commander or Deputy Service Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Deputy Chief of Army, Division Commander or Joint Task Force Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Corps Commander or Deputy Service Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Deputy Chief of Army, Division Commander or Joint Task Force Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -674,7 +1019,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0718-MG.png" alt="PLAN Shoulder" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0718-MG.png" alt="PLAN Shoulder"
+                                                onerror="this.remove();">
                                             <img src="./CNAUSRank/PLANF-Sleeve-0718-MG.png" alt="PLAN Sleeve"
                                                 onerror="this.remove();">
                                         </div>
@@ -696,15 +1042,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Fleet Commander or Deputy Commander, PLAN
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Deputy Chief of Navy or Maritime Component Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Fleet Commander or Deputy Commander, PLAN
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Deputy Chief of Navy or Maritime Component Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -712,7 +1058,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0718-MG.png" alt="PLAAF" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0718-MG.png" alt="PLAAF"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -732,15 +1079,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Airborne Corps Commander or Air Base Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Deputy Chief of Air Force or Air Commander Australia
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Airborne Corps Commander or Air Base Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Deputy Chief of Air Force or Air Commander Australia
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -752,7 +1099,7 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                         <td colspan="4" style="padding: 8px 16px; text-align: left;">
                             <span
                                 style="color: var(--accent-blue); font-weight: 800; font-size: 16px; letter-spacing: 0.8px; text-transform: uppercase;">
-                                 FIELD OFFICERS / 校官层级 (OF-3 ~ OF-6)
+                                FIELD OFFICERS / 校官层级 (OF-3 ~ OF-6)
                             </span>
                             <span style="color: var(--text-sub); font-size: 14px; margin-left: 10px;">
                                 — 旅/团/营级中坚战术指挥官 (Field & Operational Command)
@@ -767,7 +1114,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0717-SNC.png" alt="PLA Sr.Col" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0717-SNC.png" alt="PLA Sr.Col"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -787,15 +1135,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Brigade Commander or Senior Staff Officer
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Brigade Commander (General Officer)
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Brigade Commander or Senior Staff Officer
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Brigade Commander (General Officer)
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -826,15 +1174,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Destroyer Flotilla Commander or Naval Base Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Commodore Flotilla Commander or Naval Base Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Destroyer Flotilla Commander or Naval Base Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Commodore Flotilla Commander or Naval Base Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -842,7 +1190,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0717-SNC.png" alt="PLAAF Sr.Col" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0717-SNC.png" alt="PLAAF Sr.Col"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -862,15 +1211,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Air Base Commander or Aviation Brigade Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Air Commodore commanding an Air Force Group
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Air Base Commander or Aviation Brigade Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Air Commodore commanding an Air Force Group
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -882,7 +1231,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0716-COL.png" alt="PLA Col" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0716-COL.png" alt="PLA Col"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -902,15 +1252,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Brigade Commander or Brigade Chief of Staff
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Battalion Commander or Brigade Chief of Staff
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Brigade Commander or Brigade Chief of Staff
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Battalion Commander or Brigade Chief of Staff
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -941,15 +1291,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Destroyer Captain or Naval Base Deputy Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Major Warship Commanding Officer or Naval Base Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Destroyer Captain or Naval Base Deputy Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Major Warship Commanding Officer or Naval Base Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -957,7 +1307,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0716-COL.png" alt="PLAAF Col" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0716-COL.png" alt="PLAAF Col"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -977,15 +1328,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Aviation Brigade Commander or Air Regiment Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Wing Commander or Air Base Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Aviation Brigade Commander or Air Regiment Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Wing Commander or Air Base Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -997,7 +1348,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0715-LTC.png" alt="PLA LtC" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0715-LTC.png" alt="PLA LtC"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1007,8 +1359,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_Lieutenant_Colonel_2025.svg" alt="ADF LtCol"
-                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_Lieutenant_Colonel_2025.svg"
+                                                alt="ADF LtCol" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1017,15 +1369,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Battalion Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Battalion Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Battalion Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Battalion Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1056,15 +1408,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Frigate or Submarine Commanding Officer
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Frigate or Submarine Commanding Officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Frigate or Submarine Commanding Officer
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Frigate or Submarine Commanding Officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1072,7 +1424,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0715-LTC.png" alt="PLAAF LtC" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0715-LTC.png" alt="PLAAF LtC"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1092,15 +1445,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Flying Regiment Deputy Commander or Air Base Deputy Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Flying Squadron Commander or Air Base Executive Officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Flying Regiment Deputy Commander or Air Base Deputy Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Flying Squadron Commander or Air Base Executive Officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -1112,7 +1465,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0714-MAJ.png" alt="PLA Maj" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0714-MAJ.png" alt="PLA Maj"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1132,15 +1486,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Deputy Battalion Commander or Battalion Staff Officer
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Company Commander or Battalion Staff Officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Deputy Battalion Commander or Battalion Staff Officer
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Company Commander or Battalion Staff Officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1171,15 +1525,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Department Head aboard a Major Warship
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Department Head or Executive Officer aboard a Major Warship
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Department Head aboard a Major Warship
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Department Head or Executive Officer aboard a Major Warship
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1187,7 +1541,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0714-MAJ.png" alt="PLAAF Maj" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0714-MAJ.png" alt="PLAAF Maj"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1207,15 +1562,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Flying Battalion Commander or Aviation Staff Officer
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Flight Commander or Squadron Executive Officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Flying Battalion Commander or Aviation Staff Officer
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Flight Commander or Squadron Executive Officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -1227,7 +1582,7 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                         <td colspan="4" style="padding: 8px 16px; text-align: left;">
                             <span
                                 style="color: var(--accent-green); font-weight: 800; font-size: 16px; letter-spacing: 0.8px; text-transform: uppercase;">
-                                 COMPANY OFFICERS / 尉官层级 (OF-1 ~ OF-2)
+                                COMPANY OFFICERS / 尉官层级 (OF-1 ~ OF-2)
                             </span>
                             <span style="color: var(--text-sub); font-size: 14px; margin-left: 10px;">
                                 — 连/排级基层战术执行官 (Junior Tactical Command)
@@ -1242,7 +1597,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0713-CPT.png" alt="PLA Capt" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0713-CPT.png" alt="PLA Capt"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1262,15 +1618,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Company Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Company Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Company Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Company Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1301,15 +1657,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Patrol Craft Commanding Officer or Deputy Department Head
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Patrol Boat Commanding Officer or Deputy Department Head
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Patrol Craft Commanding Officer or Deputy Department Head
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Patrol Boat Commanding Officer or Deputy Department Head
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1317,7 +1673,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0713-CPT.png" alt="PLAAF Capt" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0713-CPT.png" alt="PLAAF Capt"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1337,15 +1694,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Company Commander or Flight Commander
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Flight Commander or Aircraft Captain
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Company Commander or Flight Commander
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Flight Commander or Aircraft Captain
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -1357,8 +1714,10 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLAGF-0712-1LT.png" alt="PLA 中尉" onerror="this.remove();">
-                                            <img src="./CNAUSRank/PLAGF-0711-2LT.png" alt="PLA 少尉" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0712-1LT.png" alt="PLA 中尉"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0711-2LT.png" alt="PLA 少尉"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1368,8 +1727,10 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Australian_Army_Lieutenant_2025.svg" alt="ADF Lt" onerror="this.remove();">
-                                            <img src="./CNAUSRank/Australian_Army_Second_Lieutenant_2025.svg" alt="ADF 2Lt" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_Lieutenant_2025.svg" alt="ADF Lt"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_Second_Lieutenant_2025.svg"
+                                                alt="ADF 2Lt" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1378,15 +1739,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Platoon Leader
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Platoon Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Platoon Leader
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Platoon Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1394,8 +1755,10 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0712-1LT.png" alt="PLAN 中尉" onerror="this.remove();">
-                                            <img src="./CNAUSRank/PLANF-0711-2LT.png" alt="PLAN 少尉" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0712-1LT.png" alt="PLAN 中尉"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0711-2LT.png" alt="PLAN 少尉"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -1405,8 +1768,10 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Australia-Navy-OF-1-collected.svg" alt="ADF SBLT" onerror="this.remove();">
-                                            <img src="./CNAUSRank/Australia-Navy-OF-1a-collected.svg" alt="ADF ASLT" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australia-Navy-OF-1-collected.svg" alt="ADF SBLT"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australia-Navy-OF-1a-collected.svg" alt="ADF ASLT"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -1415,15 +1780,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Division Officer or Junior Watch Officer
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Division Officer or Officer of the Watch
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Division Officer or Junior Watch Officer
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Division Officer or Officer of the Watch
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1431,8 +1796,10 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLAAF-0712-1LT.png" alt="PLAAF 中尉" onerror="this.remove();">
-                                            <img src="./CNAUSRank/PLAAF-0711-2LT.png" alt="PLAAF 少尉" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0712-1LT.png" alt="PLAAF 中尉"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0711-2LT.png" alt="PLAAF 少尉"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1442,8 +1809,10 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/RAAF_O2_(OF1)_FLGOFF_rank_ins.svg" alt="RAAF FLGOFF" onerror="this.remove();">
-                                            <img src="./CNAUSRank/RAAF_O1_(OF1)_PLTOFF_rank_ins.svg" alt="RAAF PLTOFF" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_O2_(OF1)_FLGOFF_rank_ins.svg" alt="RAAF FLGOFF"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_O1_(OF1)_PLTOFF_rank_ins.svg" alt="RAAF PLTOFF"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -1452,15 +1821,15 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Appointment & Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Platoon Leader or Junior Staff Officer
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Junior Aircrew or Engineering Officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Appointment & Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Platoon Leader or Junior Staff Officer
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Junior Aircrew or Engineering Officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -1495,16 +1864,22 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                 <tbody>
 
                     <!-- 分组：澳三军专属全军总军士长（无北约OR编码） -->
-                    <tr class="group-header-row" style="background: rgba(180, 83, 9, 0.15); border-top: 2px solid var(--accent-gold);">
+                    <tr class="group-header-row"
+                        style="background: rgba(180, 83, 9, 0.15); border-top: 2px solid var(--accent-gold);">
                         <td colspan="4" style="padding:8px 16px;">
-                            <span style="color: #b45309; font-weight: bold; font-size: 16px; text-transform: uppercase;">ADF三军总军士长 · 特设任命岗位（非军衔）</span>
-                            <span style="color: #475569; font-size: 14px; margin-left: 10px; font-weight: 600;">三军总长之资深士官顾问</span>
+                            <span
+                                style="color: #b45309; font-weight: bold; font-size: 16px; text-transform: uppercase;">ADF三军总军士长
+                                · 特设任命岗位（非军衔）</span>
+                            <span
+                                style="color: #475569; font-size: 14px; margin-left: 10px; font-weight: 600;">三军总长之资深士官顾问</span>
                         </td>
                     </tr>
                     <tr style="background: rgba(15, 23, 42, 0.03);">
                         <td class="td-nato">
-                            <span class="nato-code" style="background: rgba(217, 119, 6, 0.12); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.3); font-weight: bold; padding: 2px 6px; border-radius: 4px;">特设单人岗位</span>
-                            <div style="font-size: 10px; color: #92400e; margin-top: 5px; line-height: 1.2; font-weight: 700;">
+                            <span class="nato-code"
+                                style="background: rgba(217, 119, 6, 0.12); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.3); font-weight: bold; padding: 2px 6px; border-radius: 4px;">特设单人岗位</span>
+                            <div
+                                style="font-size: 10px; color: #92400e; margin-top: 5px; line-height: 1.2; font-weight: 700;">
                                 无北约OR编码<br>三军各仅1人在岗
                             </div>
                         </td>
@@ -1512,7 +1887,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                             <div class="rank-card">
                                 <div class="country-pair-row">
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
+                                        <div class="insignia-img-holder-200h"><span
+                                                style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
                                             <span class="rank-title-cn">无全军统一士官总长岗位</span>
@@ -1521,7 +1897,8 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_OR-9b_(2025).svg" alt="ADF RSM-A" onerror="this.remove(); this.parentNode.innerText='ADF RSM-A';">
+                                            <img src="./CNAUSRank/Australian_Army_OR-9b_(2025).svg" alt="ADF RSM-A"
+                                                onerror="this.remove(); this.parentNode.innerText='ADF RSM-A';">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1530,17 +1907,18 @@ C:\MILITARY\RANKS> <span class="blink">_</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-<strong>Role:</strong><br>
-Senior enlisted advisor to the Chief of Army
-</div>
+                                <div class="command-bar">
+                                    <strong>Role:</strong><br>
+                                    Senior enlisted advisor to the Chief of Army
+                                </div>
                             </div>
                         </td>
                         <td>
                             <div class="rank-card">
                                 <div class="country-pair-row">
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
+                                        <div class="insignia-img-holder-200h"><span
+                                                style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
                                             <span class="rank-title-cn">无对应岗位衔</span>
@@ -1549,8 +1927,10 @@ Senior enlisted advisor to the Chief of Army
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-9b.svg" alt="RAN WO-N Shoulder" onerror="this.remove();">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-9b.svg" alt="RAN WO-N Sleeve" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-9b.svg"
+                                                alt="RAN WO-N Shoulder" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-9b.svg"
+                                                alt="RAN WO-N Sleeve" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -1559,17 +1939,18 @@ Senior enlisted advisor to the Chief of Army
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-<strong>Role:</strong><br>
-Senior enlisted advisor to the Chief of Navy
-</div>
+                                <div class="command-bar">
+                                    <strong>Role:</strong><br>
+                                    Senior enlisted advisor to the Chief of Navy
+                                </div>
                             </div>
                         </td>
                         <td>
                             <div class="rank-card">
                                 <div class="country-pair-row">
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
+                                        <div class="insignia-img-holder-200h"><span
+                                                style="color:#64748b; font-weight: 500;">无对应岗位衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
                                             <span class="rank-title-cn">无对应岗位衔</span>
@@ -1578,7 +1959,8 @@ Senior enlisted advisor to the Chief of Navy
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E9_(OR9)_WOFF-AF_rank_ins.svg" alt="WOFF-AF" onerror="this.remove(); this.parentNode.innerText='WOFF-AF';">
+                                            <img src="./CNAUSRank/RAAF_E9_(OR9)_WOFF-AF_rank_ins.svg" alt="WOFF-AF"
+                                                onerror="this.remove(); this.parentNode.innerText='WOFF-AF';">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -1587,19 +1969,23 @@ Senior enlisted advisor to the Chief of Navy
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-<strong>Role:</strong><br>
-Senior enlisted advisor to the Chief of Air Force
-</div>
+                                <div class="command-bar">
+                                    <strong>Role:</strong><br>
+                                    Senior enlisted advisor to the Chief of Air Force
+                                </div>
                             </div>
                         </td>
                     </tr>
 
                     <!-- 分组：高级军士/准尉 OR-9 -->
-                    <tr class="group-header-row" style="background: rgba(180, 83, 9, 0.12); border-top: 2px solid #b45309;">
+                    <tr class="group-header-row"
+                        style="background: rgba(180, 83, 9, 0.12); border-top: 2px solid #b45309;">
                         <td colspan="4" style="padding:8px 16px;">
-                            <span style="color: #b45309; font-weight: bold; font-size: 16px; text-transform: uppercase;">顶级军士 & 准尉层级 OR-9</span>
-                            <span style="color: #475569; font-size: 14px; margin-left: 10px; font-weight: 600;">全军顶级技术专家、总兵头目衔级</span>
+                            <span
+                                style="color: #b45309; font-weight: bold; font-size: 16px; text-transform: uppercase;">顶级军士
+                                & 准尉层级 OR-9</span>
+                            <span
+                                style="color: #475569; font-size: 14px; margin-left: 10px; font-weight: 600;">全军顶级技术专家、总兵头目衔级</span>
                         </td>
                     </tr>
                     <!-- OR-9 (PLA 一级军士长/二级军士长 - ADF WO1/WO) -->
@@ -1610,9 +1996,12 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <!-- 使用双图容器展示一级和二级军士长 -->
-                                        <div class="insignia-img-holder-dual" style="display: flex; gap: 4px; justify-content: center; align-items: center;">
-                                            <img src="./CNAUSRank/PLAGF-0709-1CSGT.png" alt="一级军士长" style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
-                                            <img src="./CNAUSRank/PLAGF-0708-2CSGT.png" alt="二级军士长" style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
+                                        <div class="insignia-img-holder-dual"
+                                            style="display: flex; gap: 4px; justify-content: center; align-items: center;">
+                                            <img src="./CNAUSRank/PLAGF-0709-1CSGT.png" alt="一级军士长"
+                                                style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0708-2CSGT.png" alt="二级军士长"
+                                                style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1622,7 +2011,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_OR-9a_(2025).svg" alt="WO1" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_OR-9a_(2025).svg" alt="WO1"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1631,24 +2021,27 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Senior technical specialist and unit senior NCO
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Regimental Sergeant Major or senior warrant officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Senior technical specialist and unit senior NCO
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Regimental Sergeant Major or senior warrant officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
                             <div class="rank-card">
                                 <div class="country-pair-row">
                                     <div class="country-box">
-                                        <div class="insignia-img-holder-dual" style="display: flex; gap: 4px; justify-content: center; align-items: center;">
-                                            <img src="./CNAUSRank/PLANF-0709-1CSGT.png" alt="海军一级军士长" style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
-                                            <img src="./CNAUSRank/PLANF-0708-2CSGT.png" alt="海军二级军士长" style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
+                                        <div class="insignia-img-holder-dual"
+                                            style="display: flex; gap: 4px; justify-content: center; align-items: center;">
+                                            <img src="./CNAUSRank/PLANF-0709-1CSGT.png" alt="海军一级军士长"
+                                                style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0708-2CSGT.png" alt="海军二级军士长"
+                                                style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -1658,8 +2051,10 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-9a.svg" alt="RAN WO肩章" onerror="this.remove();">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-9a.svg" alt="RAN WO袖章" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-9a.svg" alt="RAN WO肩章"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-9a.svg"
+                                                alt="RAN WO袖章" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -1668,24 +2063,27 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Senior technical specialist aboard major warships
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Coxswain or senior warrant officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Senior technical specialist aboard major warships
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Coxswain or senior warrant officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
                             <div class="rank-card">
                                 <div class="country-pair-row">
                                     <div class="country-box">
-                                        <div class="insignia-img-holder-dual" style="display: flex; gap: 4px; justify-content: center; align-items: center;">
-                                            <img src="./CNAUSRank/PLAAF-0709-1CSGT.png" alt="空军一级军士长" style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
-                                            <img src="./CNAUSRank/PLAAF-0708-2CSGT.png" alt="空军二级军士长" style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
+                                        <div class="insignia-img-holder-dual"
+                                            style="display: flex; gap: 4px; justify-content: center; align-items: center;">
+                                            <img src="./CNAUSRank/PLAAF-0709-1CSGT.png" alt="空军一级军士长"
+                                                style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0708-2CSGT.png" alt="空军二级军士长"
+                                                style="max-height: 100%; object-fit: contain;" onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1695,7 +2093,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E9_(OR9)_WOFF_rank_ins_01.svg" alt="WOFF" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_E9_(OR9)_WOFF_rank_ins_01.svg" alt="WOFF"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -1704,24 +2103,28 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Senior technical specialist and maintenance supervisor
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Senior air force warrant officer or maintenance supervisor
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Senior technical specialist and maintenance supervisor
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Senior air force warrant officer or maintenance supervisor
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
 
                     <!-- 分组：资深高级士官 OR-8 -->
-                    <tr class="group-header-row" style="background: rgba(180, 83, 9, 0.08); border-top: 2px solid #d97706;">
+                    <tr class="group-header-row"
+                        style="background: rgba(180, 83, 9, 0.08); border-top: 2px solid #d97706;">
                         <td colspan="4" style="padding:8px 16px;">
-                            <span style="color: #d97706; font-weight: bold; font-size: 16px; text-transform: uppercase;">资深高级士官层级 OR-8</span>
-                            <span style="color: #475569; font-size: 14px; margin-left: 10px; font-weight: 600;">营连级行政士官长、分系统专业主管</span>
+                            <span
+                                style="color: #d97706; font-weight: bold; font-size: 16px; text-transform: uppercase;">资深高级士官层级
+                                OR-8</span>
+                            <span
+                                style="color: #475569; font-size: 14px; margin-left: 10px; font-weight: 600;">营连级行政士官长、分系统专业主管</span>
                         </td>
                     </tr>
                     <!-- OR-8 (PLA 三级军士长 - ADF WO2 / CPO / FSGT) -->
@@ -1732,7 +2135,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0707-3CSGT.png" alt="三级军士长" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0707-3CSGT.png" alt="三级军士长"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1742,7 +2146,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_OR-8_(2025).svg" alt="WO2" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_OR-8_(2025).svg" alt="WO2"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1751,15 +2156,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Company senior NCO or technical specialist
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Company Sergeant Major or senior warrant officer
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Company senior NCO or technical specialist
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Company Sergeant Major or senior warrant officer
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1767,7 +2172,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0707-3CSGT.png" alt="海军三级军士长" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0707-3CSGT.png" alt="海军三级军士长"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -1777,8 +2183,10 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-8.svg" alt="CPO肩章" onerror="this.remove();">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-8.svg" alt="CPO袖章" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-8.svg" alt="CPO肩章"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-8.svg" alt="CPO袖章"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -1787,15 +2195,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Senior technical specialist aboard major warships
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Chief Petty Officer and department senior sailor
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Senior technical specialist aboard major warships
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Chief Petty Officer and department senior sailor
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1803,7 +2211,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0707-3CSGT.png" alt="空军三级军士长" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0707-3CSGT.png" alt="空军三级军士长"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1813,7 +2222,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E_8(OR8)_FSGT_rank_ins.svg" alt="FSGT" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_E_8(OR8)_FSGT_rank_ins.svg" alt="FSGT"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -1822,38 +2232,44 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Squadron senior NCO or technical specialist
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Flight Sergeant supervising maintenance or operations
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Squadron senior NCO or technical specialist
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Flight Sergeant supervising maintenance or operations
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
 
                     <!-- 分组：中级士官 OR-7 ~ OR-5 -->
-                    <tr class="group-header-row" style="background: rgba(30, 58, 138, 0.08); border-top: 2px solid var(--accent-blue);">
+                    <tr class="group-header-row"
+                        style="background: rgba(30, 58, 138, 0.08); border-top: 2px solid var(--accent-blue);">
                         <td colspan="4" style="padding:8px 16px;">
-                            <span style="color:var(--accent-blue);font-weight:bold;font-size:16px;text-transform:uppercase;">中级士官层级 OR-7 / OR-6 / OR-5</span>
-                            <span style="color:#475569;font-size:14px;margin-left:10px;font-weight:600;">排班组指挥、战术与技术骨干</span>
+                            <span
+                                style="color:var(--accent-blue);font-weight:bold;font-size:16px;text-transform:uppercase;">中级士官层级
+                                OR-7 / OR-6 / OR-5</span>
+                            <span
+                                style="color:#475569;font-size:14px;margin-left:10px;font-weight:600;">排班组指挥、战术与技术骨干</span>
                         </td>
                     </tr>
                     <!-- OR-7 (PLA 一级上士 - ADF SSGT / 海空军空缺) -->
                     <tr>
                         <td class="td-nato">
                             <span class="nato-code">OR-7</span>
-                            <div style="font-size: 9px; color: #dc2626; margin-top: 3px; line-height: 1.1;">澳海空军无此衔</div>
+                            <div style="font-size: 9px; color: #dc2626; margin-top: 3px; line-height: 1.1;">澳海空军无此衔
+                            </div>
                         </td>
                         <td>
                             <div class="rank-card">
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0706-4CSGT.png" alt="一级上士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0706-4CSGT.png" alt="一级上士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1863,7 +2279,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/au staff sergeant.png" alt="SSGT" onerror="this.remove();">
+                                            <img src="./CNAUSRank/au staff sergeant.png" alt="SSGT"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1872,15 +2289,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Platoon Sergeant or senior technical NCO
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Company Quartermaster Sergeant or senior platoon NCO
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Platoon Sergeant or senior technical NCO
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Company Quartermaster Sergeant or senior platoon NCO
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1888,7 +2305,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0706-4CSGT.png" alt="海军一级上士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0706-4CSGT.png" alt="海军一级上士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -1897,7 +2315,8 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="insignia-img-holder-200h"><span
+                                                style="color:#64748b; font-weight:500;">无对应军衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
                                             <span class="rank-title-cn">OR-7空缺（CPO直跨PO）</span>
@@ -1905,15 +2324,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Key Difference:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: OR-7 rank retained
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: No this rank
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Key Difference:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: OR-7 rank retained
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: No this rank
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1921,7 +2340,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0706-4CSGT.png" alt="空军一级上士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0706-4CSGT.png" alt="空军一级上士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -1930,7 +2350,8 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="insignia-img-holder-200h"><span
+                                                style="color:#64748b; font-weight:500;">无对应军衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
                                             <span class="rank-title-cn">OR-7空缺（FSGT直跨SGT）</span>
@@ -1938,15 +2359,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Key Difference:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: OR-7 rank retained
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: No this rank
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Key Difference:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: OR-7 rank retained
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: No this rank
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -1959,7 +2380,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0705-SSG.png" alt="二级上士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0705-SSG.png" alt="二级上士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -1969,7 +2391,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_OR-6_(2025).svg" alt="SGT" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_OR-6_(2025).svg" alt="SGT"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -1978,15 +2401,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Squad Leader or senior platoon NCO
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Section Commander or Platoon Sergeant
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Squad Leader or senior platoon NCO
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Section Commander or Platoon Sergeant
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -1994,7 +2417,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0705-SSG.png" alt="海军二级上士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0705-SSG.png" alt="海军二级上士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -2004,8 +2428,10 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-6.svg" alt="PO肩章" onerror="this.remove();">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-6.svg" alt="PO袖章" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-6.svg" alt="PO肩章"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_(sleeves)_OR-6.svg" alt="PO袖章"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -2014,15 +2440,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Senior watch supervisor or technical NCO
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Petty Officer leading a shipboard division
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Senior watch supervisor or technical NCO
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Petty Officer leading a shipboard division
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2030,7 +2456,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0705-SSG.png" alt="空军二级上士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0705-SSG.png" alt="空军二级上士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -2040,7 +2467,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E_6(OR6)_SGT_rank_ins.svg" alt="空军SGT" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_E_6(OR6)_SGT_rank_ins.svg" alt="空军SGT"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -2049,15 +2477,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Senior maintenance or operations NCO
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Maintenance supervisor or section commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Senior maintenance or operations NCO
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Maintenance supervisor or section commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -2080,7 +2508,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_OR-5_(2025).svg" alt="CPL" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_OR-5_(2025).svg" alt="CPL"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -2089,15 +2518,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Squad Leader or Deputy Squad Leader
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Section Commander
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Squad Leader or Deputy Squad Leader
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Section Commander
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2105,7 +2534,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0704-SGT.png" alt="海军中士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0704-SGT.png" alt="海军中士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -2115,8 +2545,10 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-5.svg" alt="LS肩章" onerror="this.remove();">
-                                            <img src="./CNAUSRank/RAN_Sleeve_LS.svg" alt="LS袖章" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-5.svg" alt="LS肩章"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAN_Sleeve_LS.svg" alt="LS袖章"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -2125,15 +2557,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Team Leader or watch supervisor
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Leading Seaman supervising a work team
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Team Leader or watch supervisor
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Leading Seaman supervising a work team
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2141,7 +2573,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0704-SGT.png" alt="空军中士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0704-SGT.png" alt="空军中士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -2151,7 +2584,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E_5(OR5)_CPL_rank_ins.svg" alt="空军CPL" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_E_5(OR5)_CPL_rank_ins.svg" alt="空军CPL"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -2160,31 +2594,36 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Team Leader or maintenance supervisor
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Team Leader or maintenance supervisor
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Team Leader or maintenance supervisor
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Team Leader or maintenance supervisor
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
 
-<!-- 分组：初级士兵 & 兵员 OR-4 ~ OR-1 -->
-                    <tr class="group-header-row" style="background: rgba(190, 18, 60, 0.08); border-top: 2px solid var(--accent-red);">
+                    <!-- 分组：初级士兵 & 兵员 OR-4 ~ OR-1 -->
+                    <tr class="group-header-row"
+                        style="background: rgba(190, 18, 60, 0.08); border-top: 2px solid var(--accent-red);">
                         <td colspan="4" style="padding:8px 16px;">
-                            <span style="color:var(--accent-red);font-weight:bold;font-size:16px;text-transform:uppercase;">🪖 初级士兵层级 OR-4 / OR-3 / OR-2 / OR-1</span>
-                            <span style="color:#475569;font-size:14px;margin-left:10px;font-weight:600;">基层战斗与保障兵员</span>
+                            <span
+                                style="color:var(--accent-red);font-weight:bold;font-size:16px;text-transform:uppercase;">🪖
+                                初级士兵层级 OR-4 / OR-3 / OR-2 / OR-1</span>
+                            <span
+                                style="color:#475569;font-size:14px;margin-left:10px;font-weight:600;">基层战斗与保障兵员</span>
                         </td>
                     </tr>
                     <!-- OR-4 (PLA 下士 - ADF 陆军 LCPL / 海空军空缺) -->
                     <tr>
                         <td class="td-nato">
                             <span class="nato-code">OR-4</span>
-                            <div style="font-size: 9px; color: #dc2626; margin-top: 3px; line-height: 1.1;">澳海空军无此衔</div>
+                            <div style="font-size: 9px; color: #dc2626; margin-top: 3px; line-height: 1.1;">澳海空军无此衔
+                            </div>
                         </td>
                         <td>
                             <div class="rank-card">
@@ -2201,7 +2640,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/Australian_Army_OR-4_(2025).svg" alt="LCPL" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Australian_Army_OR-4_(2025).svg" alt="LCPL"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -2210,15 +2650,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Deputy Squad Leader or Team Leader
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Section Second-in-Command (2IC)
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Deputy Squad Leader or Team Leader
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Section Second-in-Command (2IC)
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2226,7 +2666,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0702-PFC.png" alt="海军下士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0702-PFC.png" alt="海军下士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -2235,22 +2676,23 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-dual"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="insignia-img-holder-dual"><span
+                                                style="color:#64748b; font-weight:500;">无对应军衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
                                             <span class="rank-title-en">No Equivalent Rank</span>
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Key Difference:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: OR-4 rank retained
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: No this rank
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Key Difference:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: OR-4 rank retained
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: No this rank
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2258,7 +2700,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0702-PFC.png" alt="空军下士" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0702-PFC.png" alt="空军下士"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -2267,7 +2710,8 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                     <div class="country-box" style="opacity:0.4;">
-                                        <div class="insignia-img-holder-200h"><span style="color:#64748b; font-weight:500;">无对应军衔</span></div>
+                                        <div class="insignia-img-holder-200h"><span
+                                                style="color:#64748b; font-weight:500;">无对应军衔</span></div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
                                             <span class="rank-title-en">No Equivalent Rank</span>
@@ -2276,14 +2720,14 @@ Senior enlisted advisor to the Chief of Air Force
                                 </div>
                             </div>
                             <div class="command-bar">
-    <strong>Key Difference:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: OR-4 rank retained
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: No this rank
-    </span>
-</div>
+                                <strong>Key Difference:</strong><br>
+                                <span style="color:#fff; display:block; margin-top:2px;">
+                                    PLA: OR-4 rank retained
+                                </span>
+                                <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                    ADF: No this rank
+                                </span>
+                            </div>
                         </td>
                     </tr>
 
@@ -2295,7 +2739,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAGF-0702-PFC.png" alt="上等兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAGF-0702-PFC.png" alt="上等兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 陆军</span>
@@ -2305,7 +2750,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/AUS_ARM_PTEP.svg" alt="PTE(P)" onerror="this.remove();">
+                                            <img src="./CNAUSRank/AUS_ARM_PTEP.svg" alt="PTE(P)"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 陆军</span>
@@ -2314,15 +2760,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Experienced rifleman or crew member
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Qualified soldier in a trade or combat role
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Experienced rifleman or crew member
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Qualified soldier in a trade or combat role
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2330,7 +2776,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0702-PFC.png" alt="海军上等兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0702-PFC.png" alt="海军上等兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -2340,8 +2787,10 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-3.svg" alt="AB肩章" onerror="this.remove();">
-                                            <img src="./CNAUSRank/RAN_Sleeve_AB.svg" alt="AB袖章" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-3.svg" alt="AB肩章"
+                                                onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAN_Sleeve_AB.svg" alt="AB袖章"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -2350,15 +2799,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Qualified seaman or watchkeeper
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Able Seaman qualified for shipboard duties
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Qualified seaman or watchkeeper
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Able Seaman qualified for shipboard duties
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2366,7 +2815,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0702-PFC.png" alt="空军上等兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0702-PFC.png" alt="空军上等兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -2376,7 +2826,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E_3(OR3)_LAC_rank_ins.svg" alt="LAC" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_E_3(OR3)_LAC_rank_ins.svg" alt="LAC"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -2385,15 +2836,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Qualified airman in an operational or technical trade
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Qualified aircraftman in an operational or technical trade
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Qualified airman in an operational or technical trade
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Qualified aircraftman in an operational or technical trade
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -2425,15 +2876,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Recruit or junior rifleman
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Recruit or private under training
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Recruit or junior rifleman
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Recruit or private under training
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2441,7 +2892,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/PLANF-0701-PVT.png" alt="海军列兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLANF-0701-PVT.png" alt="海军列兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 海军</span>
@@ -2451,7 +2903,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-dual">
-                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-2.svg" alt="SMN水兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/Royal_Australian_Navy_OR-2.svg" alt="SMN水兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 海军</span>
@@ -2460,15 +2913,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Junior seaman undergoing initial training
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Seaman under initial training
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Junior seaman undergoing initial training
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Seaman under initial training
+                                    </span>
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -2476,7 +2929,8 @@ Senior enlisted advisor to the Chief of Air Force
                                 <div class="country-pair-row">
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/PLAAF-0701-PVT.png" alt="空军列兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/PLAAF-0701-PVT.png" alt="空军列兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-pla">PLA 空军</span>
@@ -2486,7 +2940,8 @@ Senior enlisted advisor to the Chief of Air Force
                                     </div>
                                     <div class="country-box">
                                         <div class="insignia-img-holder-200h">
-                                            <img src="./CNAUSRank/RAAF_E_2(OR2)_AC_rank_ins.svg" alt="AC航空兵新兵" onerror="this.remove();">
+                                            <img src="./CNAUSRank/RAAF_E_2(OR2)_AC_rank_ins.svg" alt="AC航空兵新兵"
+                                                onerror="this.remove();">
                                         </div>
                                         <div class="rank-meta">
                                             <span class="badge-country badge-adf">ADF 空军</span>
@@ -2495,15 +2950,15 @@ Senior enlisted advisor to the Chief of Air Force
                                         </div>
                                     </div>
                                 </div>
-<div class="command-bar">
-    <strong>Typical Role:</strong><br>
-    <span style="color:#fff; display:block; margin-top:2px;">
-        PLA: Junior airman undergoing initial training
-    </span>
-    <span style="color:#38bdf8; display:block; margin-top:2px;">
-        ADF: Aircraftman under initial training
-    </span>
-</div>
+                                <div class="command-bar">
+                                    <strong>Typical Role:</strong><br>
+                                    <span style="color:#fff; display:block; margin-top:2px;">
+                                        PLA: Junior airman undergoing initial training
+                                    </span>
+                                    <span style="color:#38bdf8; display:block; margin-top:2px;">
+                                        ADF: Aircraftman under initial training
+                                    </span>
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -2513,7 +2968,7 @@ Senior enlisted advisor to the Chief of Air Force
 
 
 
-        <!-- ================================================================= -->
+<!-- ================================================================= -->
         <!-- 3. 特殊勤务与辅助体系 (MISC / SPECIAL & CIVILIAN TRACKS) -->
         <!-- ================================================================= -->
         <div class="category-header">
@@ -2524,56 +2979,60 @@ Senior enlisted advisor to the Chief of Air Force
             <span class="category-tag">Non-Combatant Specialists, Culturals & Civilian APS Frameworks</span>
         </div>
 
-        <div class="misc-container" style="width: 100%; max-width: 1350px; display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 25px;">
-            
-            <!-- 中国侧：PLA 文职、文艺与特殊勤务 -->
-            <div class="misc-card" style="flex: 1; min-width: 320px; background: var(--box-bg); border: 1px solid var(--box-border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--box-border); padding-bottom: 8px;">
-                    <span class="badge-country badge-pla" style="font-size: 14px; padding: 2px 8px;">PLA 特殊序列</span>
-                    <strong style="color: var(--text-main); font-size: 14px;">军队文职人员 & 艺术/文艺干部肩章</strong>
+        <div class="misc-container" style="width: 100%; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 15px;">
+
+            <!-- 中国侧：PLA 文职、文艺与特殊勤务卡片（Win95 3D 扫雷灰框） -->
+            <div class="misc-card country-box" style="flex: 1; min-width: 320px; align-items: stretch; text-align: left; padding: 12px; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--win95-shadow-med); padding-bottom: 6px;">
+                    <span class="badge-country badge-pla" style="font-size: 12px; padding: 2px 6px;">PLA 特殊序列</span>
+                    <strong style="color: var(--text-dark); font-size: 13px; font-weight: bold;">军队文职人员 & 艺术/文艺干部肩章</strong>
                 </div>
-                <div class="misc-img-wrapper" style="width: 100%; background: rgba(15, 23, 42, 0.6); border-radius: 6px; padding: 10px; display: flex; justify-content: center; align-items: center;">
-                    <img src="./CNAUSRank/special/otherspla.png" alt="PLA文职与文艺干部肩章" style="max-width: 100%; height: auto; border-radius: 4px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));" onerror="this.remove(); this.parentNode.innerText='图片未找到: ./CNAUSRank/special/otherspla.png';">
+                
+                <!-- 内部图片展示框：沉降凹槽 -->
+                <div class="misc-img-wrapper" style="width: 100%; background: var(--win95-bg); border-top: 2px solid var(--win95-shadow-dark); border-left: 2px solid var(--win95-shadow-dark); border-right: 2px solid var(--win95-light); border-bottom: 2px solid var(--win95-light); padding: 8px; display: flex; justify-content: center; align-items: center;">
+                    <img src="./CNAUSRank/special/otherspla.png" alt="PLA文职与文艺干部肩章"
+                        style="max-width: 100%; height: auto;"
+                        onerror="this.remove(); this.parentNode.innerText='图片未找到: ./CNAUSRank/special/otherspla.png';">
                 </div>
-                <div class="command-bar" style="border-left-color: var(--accent-gold);">
+                
+                <div class="command-bar">
                     <strong>定位与说明：</strong>涵盖解放军军队文职人员（无军衔，佩戴文职胸章/肩章）、文工团/军乐团演艺人员及专业技术辅助序列。
                 </div>
             </div>
 
-            <!-- 澳洲侧：ADF-APS 职级对照 -->
-            <div class="misc-card" style="flex: 1; min-width: 320px; background: var(--box-bg); border: 1px solid var(--box-border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--box-border); padding-bottom: 8px;">
-                    <span class="badge-country badge-adf" style="font-size: 14px; padding: 2px 8px;">ADF - APS 对照</span>
-                    <strong style="color: var(--text-main); font-size: 14px;">国防部文职 (APS) 与军衔等效映射</strong>
+            <!-- 澳洲侧：ADF-APS 职级对照卡片（Win95 3D 扫雷灰框） -->
+            <div class="misc-card country-box" style="flex: 1; min-width: 320px; align-items: stretch; text-align: left; padding: 12px; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--win95-shadow-med); padding-bottom: 6px;">
+                    <span class="badge-country badge-adf" style="font-size: 12px; padding: 2px 6px;">ADF - APS 对照</span>
+                    <strong style="color: var(--text-dark); font-size: 13px; font-weight: bold;">国防部文职 (APS) 与军衔等效映射</strong>
                 </div>
-                <div class="misc-img-wrapper" style="width: 100%; background: rgba(15, 23, 42, 0.6); border-radius: 6px; padding: 10px; display: flex; justify-content: center; align-items: center;">
-                    <img src="./CNAUSRank/special/ADFAPS.png" alt="ADF与APS职级对照表" style="max-width: 100%; height: auto; border-radius: 4px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));" onerror="this.remove(); this.parentNode.innerText='图片未找到: ./CNAUSRank/special/ADFAPS.png';">
+                
+                <!-- 内部图片展示框：沉降凹槽 -->
+                <div class="misc-img-wrapper" style="width: 100%; background: var(--win95-bg); border-top: 2px solid var(--win95-shadow-dark); border-left: 2px solid var(--win95-shadow-dark); border-right: 2px solid var(--win95-light); border-bottom: 2px solid var(--win95-light); padding: 8px; display: flex; justify-content: center; align-items: center;">
+                    <img src="./CNAUSRank/special/ADFAPS.png" alt="ADF与APS职级对照表"
+                        style="max-width: 100%; height: auto;"
+                        onerror="this.remove(); this.parentNode.innerText='图片未找到: ./CNAUSRank/special/ADFAPS.png';">
                 </div>
-                <div class="command-bar" style="border-left-color: var(--accent-blue);">
-                    <strong>定位与说明：</strong>澳大利亚国防部公务员（APS - Australian Public Service）与国防军（ADF）军官/准尉的行政级别与薪酬层级（EL1/EL2/SES）对照图。
+                
+                <div class="command-bar">
+                    <strong>定位与说明：</strong>澳大利亚国防部公务员（APS - Australian Public Service）与国防军（ADF）的行政级别对照图。
                 </div>
             </div>
 
         </div>
-    </div>
-    <!-- 署名与免责声明 -->
-    <div style="
-                margin-top: 10px; 
-                padding-top: 8px; 
-                border-top: 1px solid rgba(255, 255, 255, 0.08); 
-                font-size: 9.5px; 
-                color: var(--accent-gold); 
-                font-family: monospace;
-                letter-spacing: 0.3px;
-            ">
-        🔒 For Internal use and reference only, based on public available information, made by
-        Yunjie
-        Liu. Last updated August 2026.
-    </div>
-    </div>
+
+        <!-- Win95 状态栏（Status Bar）风格：署名与免责声明灰框 -->
+        <div class="footer-status-bar">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="display: inline-block; width: 8px; height: 8px; background: #00ff00; border: 1px solid #00aa00; box-shadow: 0 0 4px #00ff00;"></span>
+                <span style="font-weight: bold; color: var(--win95-blue);">SYS_STATUS: READY</span>
+            </div>
+            <div>
+                🔒 For Internal use and reference only, based on public available information, made by <strong>Yunjie Liu</strong>. Last updated August 2026.
+            </div>
+        </div>
 
     </div>
 
 </body>
-
 </html>
