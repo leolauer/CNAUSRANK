@@ -8,16 +8,15 @@
 <style>
         :root {
             /* 纯中性灰阶 DOS 配色 */
-            --bg-color: #0a0a0a;        /* 纯黑背景 */
-            --box-bg: #0a0a0a;          /* 卡片背景 */
-            --card-inner-bg: #0a0a0a;   /* 内部单元格背景 */
-            --box-border: #333333;      /* 灰色边框 */
+            --bg-color: #0a0a0a;
+            --box-bg: #0a0a0a;
+            --card-inner-bg: #0a0a0a;
+            --box-border: #333333;
 
             /* 文本层次 */
-            --text-main: #e5e5e5;       /* 主标题：亮灰白 */
-            --text-sub: #737373;        /* 副标题/中文：中灰 */
-            --text-muted: #a3a3a3;      /* 次要/英文：暗灰 */
-
+            --text-main: #e5e5e5;
+            --text-sub: #737373;
+            --text-muted: #a3a3a3;
             --accent-main: #d4d4d4;
         }
 
@@ -25,209 +24,99 @@
             box-sizing: border-box;
         }
 
-        html {
-            font-size: 14px;
-        }
-
-        body {
-            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
             background-color: var(--bg-color);
             color: var(--text-main);
-            margin: 0;
-            padding: 1.5rem 1rem;
-            line-height: 1.5;
-            width: 100%;
-            overflow-x: hidden;
+            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
             font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px; /* 限制大屏最大宽度，防止拉得太宽 */
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* 头部 DOS ASCII 框：支持横向自适应 */
+        .header-card {
+            width: 100%;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* 允许在超小屏下自然折行，不撑爆屏幕 */
+            word-break: break-all;
+            background: var(--box-bg);
+            color: var(--text-main);
+            border-top: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding: 12px 0;
+            margin-bottom: 1.25rem;
+            font-size: 13px;
         }
 
         .blink {
             animation: dos-blink 0.8s steps(2, start) infinite;
         }
+        @keyframes dos-blink { to { visibility: hidden; } }
 
-        @keyframes dos-blink {
-            to { visibility: hidden; }
-        }
-
-        .container {
+        /* 核心自适应网格系统（放弃原生 Table 的硬性限制） */
+        .rank-grid-container {
             width: 100%;
-            max-width: 98vw;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: grid;
+            /* 自动自适应：大屏自动分为 3 列，手机屏自动缩为 1 列 */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
-        /* 头部 DOS ASCII 框 */
-        .header-card {
-            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
-            white-space: pre;
-            line-height: 1.25;
-            background: var(--box-bg);
-            color: var(--text-main);
-            border: 1px solid var(--box-border);
-            padding: 14px;
-            border-radius: 4px;
-            font-size: 14px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-        }
-
-        /* 分类大标题栏 */
-        .category-header {
-            width: 100%;
+        /* 组别分隔栏：跨越全列 */
+        .group-header {
+            grid-column: 1 / -1;
             background: var(--box-bg);
             border: 1px solid var(--box-border);
-            border-left: 5px solid var(--accent-main);
-            padding: 0.6rem 1rem;
-            margin-top: 1rem;
-            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--accent-main);
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 4px;
         }
 
-        .category-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .category-subtitle {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: normal;
-        }
-
-        .category-tag {
-            font-size: 14px;
-            color: var(--text-sub);
-            font-weight: bold;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        /* 表格核心容器与结构 */
-        .rank-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            margin-bottom: 1.5rem;
-            background: var(--box-bg);
+        /* 军衔卡片单元 */
+        .rank-card-unit {
+            background: var(--card-inner-bg);
             border: 1px solid var(--box-border);
             border-radius: 4px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        table.rank-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 14px;
-            table-layout: fixed;
-        }
-
-        /* 表头 */
-        table.rank-table th {
-            background: var(--card-inner-bg);
-            color: var(--text-main);
-            padding: 0.75rem 0.5rem;
-            border-bottom: 1px solid var(--box-border);
-            text-transform: uppercase;
-            font-weight: bold;
-            font-size: 14px;
-            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace;
-        }
-
-        table.rank-table th.th-army,
-        table.rank-table th.th-navy,
-        table.rank-table th.th-air,
-        table.rank-table th.th-nato {
-            border-top: 3px solid var(--box-border) !important;
-            color: var(--text-main) !important;
-        }
-
-        /* 第一列（NATO 列）与高亮标签 */
-        table.rank-table th:first-child,
-        table.rank-table td.td-nato {
-            width: 5.5% !important;
-            vertical-align: middle;
-            text-align: center;
-            padding: 0.5rem 0.1rem;
-            background: var(--card-inner-bg) !important;
-            border-bottom: 1px solid var(--box-border) !important;
-        }
-
-        .nato-code {
-            font-size: 13px;
-            color: #000000 !important;
-            background: #ffffff !important;
-            padding: 0.15rem 0.4rem;
-            font-weight: bold;
-            border-radius: 2px;
-            display: inline-block;
-        }
-
-        /* 普通单元格 */
-        table.rank-table th:not(:first-child),
-        table.rank-table td:not(.td-nato) {
-            width: 31.5% !important;
-            padding: 0.75rem 0.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            vertical-align: top;
-        }
-
-        table.rank-table tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        /* DOS 分组隔断行全局重写 */
-        tr.group-header-row {
-            background: var(--box-bg) !important;
-            border-top: 1px solid var(--box-border) !important;
-            border-bottom: 1px solid var(--box-border) !important;
-        }
-
-        tr.group-header-row td {
-            padding: 8px 16px !important;
-            text-align: left !important;
-            font-family: 'Courier New', Courier, 'SimSun', '宋体', monospace !important;
-        }
-
-        tr.group-header-row td span:first-child {
-            color: var(--text-main) !important;
-            font-weight: bold !important;
-            font-size: 15px !important;
-            letter-spacing: 0.5px !important;
-            text-transform: uppercase !important;
-        }
-
-        tr.group-header-row td span:last-child {
-            color: var(--text-sub) !important;
-            font-size: 14px !important;
-            margin-left: 10px !important;
-            font-weight: normal !important;
-        }
-
-        /* 对照卡片与图片容器 */
-        .rank-card {
+            padding: 0.8rem;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            width: 100%;
+            gap: 0.6rem;
+            position: relative;
         }
 
+        /* NATO 标识角标 */
+        .nato-tag {
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: bold;
+            color: #000000;
+            background: #ffffff;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        /* 中澳对照排版 */
         .country-pair-row {
             display: flex;
             flex-direction: row;
             gap: 0.5rem;
             width: 100%;
-            align-items: stretch;
         }
 
-        /* 干净平整的对比框 */
         .country-box {
             flex: 1;
             min-width: 0;
@@ -235,176 +124,64 @@
             flex-direction: column;
             align-items: center;
             background: var(--card-inner-bg);
-            padding: 0.6rem 0.4rem;
+            padding: 0.5rem 0.25rem;
             border: 1px solid var(--box-border);
-            border-radius: 4px;
-            text-align: center;
+            border-radius: 3px;
         }
 
-/* 肩章容器：相对定位，不压缩空间 */
+        /* 肩章图片自适应容器：用 clamp() 实现高度随屏幕动态伸缩 */
         [class*="insignia-img-holder"] {
             width: 100%;
-            max-width: 100%;
-            height: 6.5rem;
+            height: clamp(3.5rem, 8vw, 6rem); /* 手机端 3.5rem，PC端自动放大到 6rem */
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.25rem;
-            margin: 0.2rem auto 0.4rem auto;
-            flex-shrink: 0;
-            position: relative;
-            background: transparent;
+            margin: 0.2rem auto;
         }
 
-
-
-/* 肩章图片：高强度光辉外发光 + 强力立体悬浮阴影 */
         [class*="insignia-img-holder"] img {
             max-height: 100%;
             max-width: 100%;
-            width: auto;
-            height: auto;
             object-fit: contain;
             filter: 
-                /* 1. 内层强效紧贴白光（清亮轮廓线） */
-                drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) 
-                /* 2. 外层扩散柔和灰白光晕（拉大光芒范围） */
-                drop-shadow(0px 0px 8px rgba(229, 229, 229, 0.5)) 
-                /* 3. 重核加深下落暗影（大幅拉开立体间距） */
-                drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.98));
+                drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.8)) 
+                drop-shadow(0px 0px 6px rgba(229, 229, 229, 0.4)) 
+                drop-shadow(0px 6px 10px rgba(0, 0, 0, 0.95));
         }
 
-        /* 文本元数据排版 */
-        .rank-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.25rem;
-            width: 100%;
-        }
-
+        /* 文本层次 */
         .badge-country {
-            display: inline-block;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: bold;
-            padding: 1px 5px;
-            border-radius: 2px;
-            text-transform: uppercase;
-            margin-bottom: 0.1rem;
-        }
-
-        .badge-pla,
-        .badge-adf {
-            background: rgba(255, 255, 255, 0.08) !important;
-            color: #94a3b8 !important;
-            border: 1px solid var(--box-border) !important;
+            padding: 1px 4px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            border: 1px solid var(--box-border);
+            margin-bottom: 2px;
         }
 
         .rank-title-cn {
-            display: block;
-            width: 100%;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: var(--text-main);
-            line-height: 1.3;
+            text-align: center;
         }
 
         .rank-title-en {
-            display: block;
-            width: 100%;
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.2;
-        }
-
-        /* 底部指挥级别栏与 Footer */
-        .command-bar {
-            background: var(--card-inner-bg);
-            border: 1px solid var(--box-border);
-            border-left: 3px solid var(--accent-main);
-            padding: 0.5rem 0.6rem;
-            border-radius: 3px;
-            font-size: 14px;
+            font-size: 11px;
             color: var(--text-sub);
-            line-height: 1.4;
-            width: 100%;
+            text-align: center;
         }
 
-        .command-bar strong {
-            color: var(--text-main);
-        }
-
+        /* Footer */
         .footer-card {
             width: 100%;
-            margin-top: 0.8rem;
             padding: 0.8rem;
             background: var(--box-bg);
             border: 1px dashed var(--box-border);
-            border-radius: 4px;
             text-align: center;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        @media print {
-            @page { size: A3 landscape; margin: 5mm; }
-            body, .container { background-color: #0a0a0a !important; }
-        }
-        /* ================= 移动端响应式适配 (手机屏 < 768px) ================= */
-        @media screen and max-width: 768px {
-            body {
-                padding: 0.5rem 0.25rem;
-            }
-
-            /* 1. 放开表格布局，允许横向滚动（防止强行挤压变形） */
-            table.rank-table {
-                table-layout: auto !important;
-                min-width: 680px; /* 保证表格在手机上能平滑横向滑看 */
-            }
-
-            /* 2. 第一列 NATO 列在手机上给足最小宽度 */
-            table.rank-table th:first-child,
-            table.rank-table td.td-nato {
-                width: 48px !important;
-                min-width: 48px !important;
-                padding: 0.2rem !important;
-            }
-
-            /* 3. 普通单元格重定义宽度 */
-            table.rank-table th:not(:first-child),
-            table.rank-table td:not(.td-nato) {
-                width: auto !important;
-                padding: 0.4rem 0.25rem !important;
-            }
-
-            /* 4. 左右对比框在超窄屏下微调 */
-            .country-pair-row {
-                gap: 0.25rem;
-            }
-
-            .country-box {
-                padding: 0.4rem 0.2rem;
-            }
-
-            /* 5. 动态缩减肩章高度，防止手机端卡片被垂直拉爆 */
-            [class*="insignia-img-holder"] {
-                height: 4.2rem !important; /* 从 6.5rem 适度缩减至手机合适高度 */
-                margin: 0.1rem auto 0.25rem auto;
-            }
-
-            /* 6. 字体适度微调，防止换行错位 */
-            .rank-title-cn {
-                font-size: 12px !important;
-            }
-
-            .rank-title-en {
-                font-size: 10px !important;
-            }
-
-            .badge-country {
-                font-size: 9px !important;
-                padding: 0 3px;
-            }
+            font-size: 12px;
+            color: var(--text-sub);
         }
 </style>
 </head>
